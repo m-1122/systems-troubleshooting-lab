@@ -33,51 +33,53 @@ in this lab.
 
 ## Troubleshooting playbook (PL)
 
+To jest plan weryfikacji. Dotychczasowa próba przez NAT zwróciła
+`Connection refused`. Nie zapisano udanego ponownego testu.
+Tailscale nie był testowany.
+
 ### Dostęp lokalny: Windows PowerShell → Ubuntu przez VirtualBox NAT
 
-Przed testem uruchom `Ubuntu-lab`. W ustawieniach sieci VM w VirtualBox
-sprawdź regułę przekierowania: TCP, adres hosta `127.0.0.1`, port hosta
-`2222`, port gościa `22`.
+Przed testem uruchom `Ubuntu-lab` i sprawdź w VirtualBox regułę:
+TCP `127.0.0.1:2222` na hoście → port `22` w Ubuntu.
 
 1. W PowerShellu na Windowsie spróbuj zalogować się przez SSH.
-   Zamiast `USER` wpisz nazwę swojego konta w Ubuntu.
+   Zamiast `USER` wpisz nazwę konta w Ubuntu.
 
    ```powershell
    ssh -p 2222 USER@127.0.0.1
    ```
 
-2. Tylko jeśli logowanie się powiedzie, wykonaj tę komendę w otwartej
-   sesji SSH. Oczekiwany wynik: `Ubuntu-lab`.
+2. Tylko po udanym logowaniu sprawdź w sesji SSH, czy trafiłeś
+   do oczekiwanej maszyny (`Ubuntu-lab`).
 
    ```bash
    hostname
    ```
 
-Jeśli pojawi się `Connection refused`, zapisz komunikat, sprawdź regułę
-NAT i upewnij się, że OpenSSH Server działa w Ubuntu. Potem ponów krok 1.
-Zostaw `Pending verification` do czasu udanego logowania i potwierdzenia
-nazwy VM.
+Jeśli pojawi się `Connection refused`, zapisz komunikat, sprawdź regułę NAT
+i działanie OpenSSH Server w Ubuntu, a potem ponów krok 1.
+Do czasu udanego logowania i potwierdzenia nazwy maszyny zostaw
+`Pending verification`.
 
 ### Dostęp zdalny: drugi komputer → Ubuntu przez Tailscale
 
-Wykonaj ten test dopiero po skonfigurowaniu Tailscale na obu urządzeniach.
-Sprawdź, czy należą do tej samej prywatnej sieci Tailscale. Test rozpocznij
-z drugiego komputera podłączonego do innej sieci.
+Ten test jest na później. Najpierw oba urządzenia muszą być w tej samej
+prywatnej sieci Tailscale. Test rozpocznij z drugiego komputera
+podłączonego do innej sieci.
 
-1. Połącz się z adresem Tailscale VM na porcie `22`. Zastąp `USER`
-   nazwą konta w Ubuntu, a `TAILSCALE_IP` adresem Tailscale VM.
-   Nie używaj tu `127.0.0.1:2222` — to adres z osobnego testu NAT.
+1. Połącz się przez SSH z adresem Tailscale maszyny Ubuntu.
+   Podstaw nazwę konta za `USER` i adres maszyny za `TAILSCALE_IP`.
 
    ```bash
    ssh -p 22 USER@TAILSCALE_IP
    ```
 
-2. Tylko jeśli logowanie się powiedzie, wykonaj tę komendę w sesji SSH.
-   Oczekiwany wynik: `Ubuntu-lab`.
+2. Tylko po udanym logowaniu sprawdź w sesji SSH, czy wynik
+   odpowiada oczekiwanej maszynie (`Ubuntu-lab`).
 
    ```bash
    hostname
    ```
 
-Zapisz faktyczny wynik w angielskiej części ticketu. Do czasu wykonania
-testu zostaw `Planned — not tested`.
+Zostaw `Planned — not tested`, dopóki test nie zostanie wykonany.
+Po teście zapisz rzeczywisty wynik w części angielskiej.
