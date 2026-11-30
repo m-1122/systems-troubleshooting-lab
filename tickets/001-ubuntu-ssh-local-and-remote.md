@@ -2,7 +2,7 @@
 
 ## Local access: Windows PowerShell to Ubuntu via VirtualBox NAT
 
-Status: Pending verification
+Status: verified
 
 OpenSSH Server was installed in the Ubuntu VM. Before the NAT port
 forwarding change, `ssh -p 2222 USER@127.0.0.1` returned
