@@ -31,106 +31,119 @@ inside the VM.
 
 ## Troubleshooting playbook (PL)
 
-Poniżej są kroki wykonane w `Ubuntu-lab`: od przygotowania usługi po
-sprawdzenie, czy naprawa przywróciła działanie strony.
+Cel: sprawdzić, czy lokalny serwer HTTP działa, celowo zatrzymać usługę
+`testweb`, a następnie przywrócić ją i potwierdzić naprawę tym samym testem.
 
-### Przygotowanie labu
+Wykonuj polecenia w `Ubuntu-lab` jako zwykły użytkownik, używając `sudo`
+tylko tam, gdzie jest podane. Jeśli usługa `testweb` jest już skonfigurowana,
+pomiń przygotowanie i przejdź do sekcji „Test przed awarią”.
 
-1. Utworzyłem katalog `testweb` w swoim katalogu domowym. Opcja `-p`
-   sprawia, że polecenie nie zgłasza błędu, jeśli katalog już istnieje.
+### 1. Przygotowanie labu
 
-   ```bash
-   mkdir -p ~/testweb
-   ```
+Utwórz katalog `testweb` w swoim katalogu domowym. Opcja `-p` pozwala
+wykonać polecenie także wtedy, gdy katalog już istnieje.
 
-2. Zapisałem tekst `testweb OK` w pliku `index.html`. Znak `>` kieruje
-   wynik do pliku i nadpisuje jego poprzednią zawartość, jeśli już istniał.
+```bash
+mkdir -p "$HOME/testweb"
+```
 
-   ```bash
-   printf 'testweb OK\n' > ~/testweb/index.html
-   ```
+Zapisz tekst `testweb OK` w pliku `index.html`. Znak `>` nadpisze plik,
+jeśli już istnieje. Python będzie udostępniał ten plik przez HTTP;
+nie generuje jego treści.
 
-3. Utworzyłem plik usługi `testweb.service`. `sudo tee` zapisuje konfigurację
-   w katalogu systemowym. Powłoka podstawia nazwę mojego konta za `$USER`
-   i ścieżkę do katalogu domowego za `$HOME`. `ExecStart` uruchamia serwer
-   Pythona, który udostępnia katalog `testweb` na porcie `8080`, tylko pod
-   lokalnym adresem `127.0.0.1`.
+```bash
+printf 'testweb OK\n' > "$HOME/testweb/index.html"
+```
 
-   ```bash
-   sudo tee /etc/systemd/system/testweb.service >/dev/null <<EOF
-   [Service]
-   User=$USER
-   ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory $HOME/testweb
-   EOF
-   ```
+Utwórz plik usługi `testweb.service`. `sudo tee` zapisuje konfigurację
+w katalogu systemowym, a `>/dev/null` ukrywa jej kopię w terminalu.
+Powłoka podstawia nazwę użytkownika za `$USER` i ścieżkę katalogu domowego
+za `$HOME`. `ExecStart` uruchamia serwer Pythona na porcie `8080`, tylko
+pod lokalnym adresem `127.0.0.1`.
 
-4. Poleciłem `systemd` ponownie wczytać konfigurację usług, żeby uwzględnił
-   nowy plik `testweb.service`.
+```bash
+sudo tee /etc/systemd/system/testweb.service >/dev/null <<EOF
+[Service]
+User=$USER
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory "$HOME/testweb"
+EOF
+```
 
-   ```bash
-   sudo systemctl daemon-reload
-   ```
+Wczytaj konfigurację usług ponownie i uruchom `testweb`.
 
-5. Uruchomiłem usługę testową.
+```bash
+sudo systemctl daemon-reload
+sudo systemctl start testweb
+```
 
-   ```bash
-   sudo systemctl start testweb
-   ```
+`daemon-reload` każe `systemd` ponownie odczytać pliki usług. `start`
+uruchamia usługę.
 
-6. Wykonałem pierwszą próbę połączenia. Opcja `--max-time 3` ogranicza
-   czas wykonania polecenia do trzech sekund. Próba zwróciła błąd połączenia
-   `(7)`. Przyczyna tego pierwszego błędu nie została ustalona.
+### 2. Test przed awarią
 
-   ```bash
-   curl --max-time 3 http://127.0.0.1:8080/
-   ```
+```bash
+curl -i --max-time 3 http://127.0.0.1:8080/
+```
 
-7. Sprawdziłem stan usługi. Wynik: `Active: active (running)`.
-   Opcja `--no-pager` wypisuje wynik bezpośrednio w terminalu.
+`-i` pokazuje nagłówki HTTP razem z treścią odpowiedzi. `--max-time 3`
+ogranicza czas testu do trzech sekund.
 
-   ```bash
-   systemctl status testweb --no-pager
-   ```
+Oczekiwany wynik: `HTTP/1.0 200 OK` i treść `testweb OK`. Bez `-i`
+zobaczysz samą treść `testweb OK` — to też normalne.
 
-### Symulacja awarii, diagnoza i naprawa
+Jeśli `curl` nie może się połączyć, nie przechodź jeszcze do symulacji.
+Sprawdź stan usługi:
 
-1. Sprawdziłem działanie strony przed wywołaniem awarii. Opcja `-i`
-   pokazuje nagłówki HTTP razem z treścią odpowiedzi. Wynik:
-   `HTTP/1.0 200 OK` i treść `testweb OK`.
+```bash
+systemctl status testweb --no-pager
+```
 
-   ```bash
-   curl -i --max-time 3 http://127.0.0.1:8080/
-   ```
+`--no-pager` wypisuje wynik bezpośrednio w terminalu. Sam status
+`active (running)` nie zastępuje udanego testu HTTP. Przejdź dalej
+dopiero wtedy, gdy `curl` pokaże `200 OK` i `testweb OK`.
 
-2. Celowo zatrzymałem usługę testową, żeby zasymulować awarię.
+### 3. Symulacja awarii i diagnoza
 
-   ```bash
-   sudo systemctl stop testweb
-   ```
+Celowo zatrzymaj usługę testową. To jest krok, który wywołuje awarię:
 
-3. Powtórzyłem ten sam test. `curl` zwrócił błąd `(7)`: nie udało się
-   połączyć z portem `8080`, więc nie otrzymałem odpowiedzi HTTP.
+```bash
+sudo systemctl stop testweb
+```
 
-   ```bash
-   curl -i --max-time 3 http://127.0.0.1:8080/
-   ```
+Powtórz ten sam test HTTP:
 
-4. Sprawdziłem stan usługi. Wynik `Active: inactive (dead)` potwierdził,
-   że usługa była zatrzymana.
+```bash
+curl -i --max-time 3 http://127.0.0.1:8080/
+```
 
-   ```bash
-   systemctl status testweb --no-pager
-   ```
+Oczekiwany wynik: `curl` nie może nawiązać połączenia i zwraca błąd `(7)`.
+To błąd połączenia, nie kod HTTP — serwer nie zwrócił żadnej odpowiedzi.
 
-5. Uruchomiłem zatrzymaną usługę.
+Sprawdź, czy usługa faktycznie jest zatrzymana:
 
-   ```bash
-   sudo systemctl start testweb
-   ```
+```bash
+systemctl status testweb --no-pager
+```
 
-6. Powtórzyłem ten sam test HTTP. Wróciło `HTTP/1.0 200 OK` i `testweb OK`,
-   co potwierdziło, że strona znów była dostępna z wnętrza VM.
+Oczekiwany wynik: `Active: inactive (dead)`.
 
-   ```bash
-   curl -i --max-time 3 http://127.0.0.1:8080/
-   ```
+### 4. Naprawa i weryfikacja
+
+Uruchom zatrzymaną usługę:
+
+```bash
+sudo systemctl start testweb
+```
+
+Powtórz dokładnie ten sam test co przed awarią:
+
+```bash
+curl -i --max-time 3 http://127.0.0.1:8080/
+```
+
+Kryterium naprawy: wraca `HTTP/1.0 200 OK` i treść `testweb OK`.
+Potwierdza to, że serwer jest znów dostępny z wnętrza VM.
+
+Wyniki terminala z testów przed zatrzymaniem, po zatrzymaniu i po
+ponownym uruchomieniu są dowodem. Ten playbook opisuje kroki i oczekiwane
+wyniki, nie zapis konkretnego wykonania.
