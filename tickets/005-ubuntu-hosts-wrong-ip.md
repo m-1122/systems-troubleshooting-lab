@@ -15,14 +15,14 @@ Environment: Ubuntu-lab VM
 
 Replaced the incorrect mapping in `/etc/hosts` with `127.0.0.1 test.local`.
 
-## Verification
+### Verification
 
 Ran the same command before and after the change: `getent ahostsv4 test.local`.
 
 | Test | Observed IPv4 address |
-| --- | --- |
-| Before the fix | `192.0.2.10` |
-| After the fix | `127.0.0.1` |
+|---|---|
+| Before the fix | 192.0.2.10 |
+| After the fix | 127.0.0.1 |
 
 The retest confirmed local name resolution. No application connectivity test was performed.
 
