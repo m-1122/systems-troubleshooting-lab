@@ -1,44 +1,62 @@
-# 002 — Ubuntu file read denied
+# 002: Ubuntu file read denied
+
 Status: Resolved — verified
 
-- Symptom: `cat raport.txt` returned `Permission denied`.
-- Cause: `ls -l` showed `--w-------`: the owner had write permission but no read permission.
-- Fix: Ran `chmod u+r raport.txt`. The permissions changed to `-rw-------`.
-- Evidence:
-  - Before fix: `cat raport.txt` returned `Permission denied` (`ls -l` showed `--w-------`).
-  - After fix: `chmod u+r raport.txt` updated permissions to `-rw-------`, and running `cat raport.txt` printed `Raport testowy`.
+## Symptom
+
+`cat raport.txt` returned `Permission denied`.
+
+## Cause
+
+`ls -l` showed `--w-------`: the owner had write permission but no read permission.
+
+## Fix
+
+Ran `chmod u+r raport.txt`. The permissions changed to `-rw-------`.
+
+## Evidence
+
+- Before fix: `cat raport.txt` returned `Permission denied` (`ls -l` showed `--w-------`).
+- After fix: `chmod u+r raport.txt` updated permissions to `-rw-------`, and running `cat raport.txt` printed `Raport testowy`.
+
 ## Troubleshooting playbook (PL)
 
-Poniżej są kroki wykonane w `Ubuntu-lab`. Plik `raport.txt` już istniał.
+Poniżej są kroki wykonane w Ubuntu-lab. Plik `raport.txt` już istniał.
 
-1. Spróbowałem odczytać plik. Wynik: `Permission denied`.
+1. Spróbuj odczytać plik
 
-   ```bash
-   cat raport.txt
-   ```
+Wynik przed naprawą: `Permission denied`.
 
-2. Sprawdziłem uprawnienia. Wynik: `--w-------`, czyli właściciel
-   miał prawo zapisu, ale nie odczytu.
+```bash
+cat raport.txt
+```
 
-   ```bash
-   ls -l raport.txt
-   ```
+2. Sprawdź uprawnienia
 
-3. Dodałem właścicielowi brakujące prawo odczytu.
+Wynik: `--w-------`, czyli właściciel miał prawo zapisu, ale nie odczytu.
 
-   ```bash
-   chmod u+r raport.txt
-   ```
+```bash
+ls -l raport.txt
+```
 
-4. Sprawdziłem uprawnienia po zmianie. Wynik: `-rw-------`.
+3. Dodaj właścicielowi brakujące prawo odczytu
 
-   ```bash
-   ls -l raport.txt
-   ```
+```bash
+chmod u+r raport.txt
+```
 
-5. Powtórzyłem odczyt. Plik wyświetlił `Raport testowy`, co
-   potwierdziło naprawę.
+4. Sprawdź uprawnienia po zmianie
 
-   ```bash
-   cat raport.txt
-   ```
+Wynik: `-rw-------`.
+
+```bash
+ls -l raport.txt
+```
+
+5. Powtórz odczyt
+
+Plik wyświetlił `Raport testowy`, co potwierdziło naprawę.
+
+```bash
+cat raport.txt
+```
