@@ -18,7 +18,7 @@ I identified one copy of the Ubuntu ISO as the cleanup candidate and kept the ot
 
 Removing one copy was expected to free approximately 3.08 GiB. That was the size of the duplicate, not a measured increase in free space or proof that this file alone filled the drive.
 
-After removing the duplicate ISO, free space on `C:` was X GB. I closed all WSL sessions with `wsl --shutdown` and started Ubuntu again. WSL reached an interactive prompt without the `swap.vhdx` error, and `whoami` returned my username. This verified that the repair worked.
+After removing the duplicate ISO, I closed all WSL sessions with `wsl --shutdown` and started Ubuntu again. WSL reached an interactive prompt without the swap.vhdx error, and `whoami` returned my username. This verified that the repair worked. A later check with `Get-PSDrive C` showed 3.05 GB free, so space remains tight on this drive.
 
 ## Troubleshooting playbook (PL)
 
