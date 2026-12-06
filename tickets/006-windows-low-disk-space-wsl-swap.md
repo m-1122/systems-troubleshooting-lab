@@ -1,6 +1,6 @@
 # 006: Low disk space on Windows prevented WSL swap creation
 
-Status: Resolved — verified
+**Status:** Resolved — verified
 
 ## Scenario
 
@@ -12,6 +12,10 @@ WSL reported that it could not create `swap.vhdx` on `C:` because there was not 
 
 The initial Disk Cleanup selection showed only 7.06 MB of potential savings. I used PowerShell to list the largest files in my Windows user profile and found two copies of `ubuntu-24.04.3-live-server-amd64.iso`, each 3.08 GiB. Comparing their SHA-256 hashes returned `True`, confirming that the two files had identical contents.
 
+## Root cause
+
+The `C:` drive did not have enough free space for WSL to create `swap.vhdx`. Two identical copies of the same 3.08 GiB ISO were among the largest files in the user profile.
+
 ## Fix and verification
 
 I identified one copy of the Ubuntu ISO as the cleanup candidate and kept the other as installation media. Virtual machine disks and the WSL distribution disk were excluded from cleanup.
@@ -19,6 +23,22 @@ I identified one copy of the Ubuntu ISO as the cleanup candidate and kept the ot
 Removing one copy was expected to free approximately 3.08 GiB. That was the size of the duplicate, not a measured increase in free space or proof that this file alone filled the drive.
 
 After removing the duplicate ISO, I closed all WSL sessions with `wsl --shutdown` and started Ubuntu again. WSL reached an interactive prompt without the swap.vhdx error, and `whoami` returned my username. This verified that the repair worked. A later check with `Get-PSDrive C` showed 3.05 GB free, so space remains tight on this drive.
+
+## Lessons learned
+
+- A full disk can break several unrelated tools at once. Here, WSL and PowerShell history failed for the same reason.
+- Disk Cleanup showed only 7.06 MB of savings. Listing the largest files and comparing hashes found a safe candidate that the built-in tool missed.
+- Confirm a duplicate by hash before deleting anything. The size of a file alone is not proof that it is a copy.
+- The proof of the repair is a fresh WSL start without the error, not the amount of free space.
+
+## Prevention
+
+Check free space on `C:` (`Get-PSDrive C`) before starting large tasks, and avoid keeping duplicate installation media. Keep virtual machine disks and the WSL distribution disk out of any cleanup.
+
+## Limitations
+
+- Free space before the fix was not recorded; after the fix `Get-PSDrive C` showed 3.05 GB free. The 3.08 GiB figure is the expected size of the removed copy, not a measured increase.
+- Free space on this drive remains low, so the same error can return if the disk fills up again.
 
 ## Troubleshooting playbook (PL)
 
@@ -54,7 +74,7 @@ Podstaw rzeczywiste ścieżki do dwóch podejrzanych kopii. W tym przypadku jedn
 
 ```powershell
 $a = "$env:USERPROFILE\Desktop\ubuntu-24.04.3-live-server-amd64.iso"
-$b = "$env:USERPROFILE\Desktop\ABSOLUT\ubuntu-24.04.3-live-server-amd64.iso"
+$b = "$env:USERPROFILE\Desktop\<podfolder>\ubuntu-24.04.3-live-server-amd64.iso"
 
 $h1 = (Get-FileHash -LiteralPath $a -Algorithm SHA256 -ErrorAction Stop).Hash
 $h2 = (Get-FileHash -LiteralPath $b -Algorithm SHA256 -ErrorAction Stop).Hash
