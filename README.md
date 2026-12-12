@@ -24,6 +24,7 @@ Ticket 010 reproduces an inode exhaustion error on a small, isolated ext4 filesy
 | 008 | Typo in the `testweb` `ExecStart` path | Ubuntu | systemd status `203/EXEC` | [008](tickets/008-ubuntu-web-service-config-typo.md) |
 | 009 | Nonexistent user in the `testweb` `User=` setting | Ubuntu | systemd status `217/USER` | [009](tickets/009-ubuntu-web-service-wrong-user.md) |
 | 010 | Inode exhaustion with free data space | Ubuntu | `No space left on device`; `df -i` showed 0 free inodes | [010](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) |
+| 011 | One process using a full CPU core | Ubuntu (WSL) | `yes` at 99.9% CPU in `ps`; stopped with `kill` | [011](tickets/011-ubuntu-high-cpu-runaway-process.md) |
 
 ## Skills demonstrated
 
@@ -35,6 +36,7 @@ Ticket 010 reproduces an inode exhaustion error on a small, isolated ext4 filesy
 - Checking Windows disk usage and comparing file hashes in PowerShell.
 - Distinguishing disk-block usage from inode usage with `df -h` and `df -i`.
 - Verifying the configured user and executable path for a systemd service.
+- Finding a CPU-heavy process with `ps` and `top` and stopping it with `kill`.
 
 ## How tickets are structured
 
@@ -47,3 +49,4 @@ The layout varies between tickets. The more detailed service and inode tickets u
 - Ticket 001 describes VirtualBox NAT forwarding from Windows `127.0.0.1:2222` to Ubuntu port 22, and remote access through Tailscale.
 - Ticket 010 uses an isolated, loop-mounted ext4 image for the inode exercise.
 - Ticket 006 describes launching Ubuntu in WSL on a Windows host.
+- Ticket 011 was run in Ubuntu under WSL.
