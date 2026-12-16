@@ -1,71 +1,74 @@
-# 013: Entra ID least-privilege role for helpdesk and session revocation
+# 013: Entra ID least-privilege helpdesk role and session revocation
 
-Status: Resolved — verified in audit log
+**Status:** Resolved, verified in the audit log
+**Environment:** Microsoft Entra ID test tenant (own lab), cloud-only test user `Miszel`
+**Date:** 16.12.2026
+**Level:** L1/L2 helpdesk task
 
 ## Scenario
 
-In a Microsoft Entra ID test tenant I simulated two routine admin tasks on the test user Miszel: revoking the user's sessions (as after a lost device or a suspected leak) and assigning the built-in Helpdesk Administrator role (shown as "Administrator pomocy technicznej" in the Polish portal), which follows least privilege. The test used a lab account in my own tenant. No real user was affected.
+Two routine admin tasks on a lab user:
 
-## Symptom and diagnosis
+1. Give the user the smallest built-in role that lets them reset passwords for ordinary users (Helpdesk Administrator, shown as "Administrator pomocy technicznej" in the Polish portal).
+2. Revoke the user's sessions, as after a lost device, a suspected leak or offboarding.
 
-- Before the role assignment, the user had 0 assigned roles.
-- In Roles and administrators two roles have a similar name. I chose the one described as able to reset passwords for users who are not administrators. It is marked as privileged. The other one only reads service health and manages support tickets.
-- The role list for the role showed no assignment for Miszel before the change (search for "Miszel" returned no assignments).
+No real user was affected.
 
-## Root cause
+## Starting point
 
-Scenario-based, not a real fault: a helpdesk account needs enough permissions to reset passwords of ordinary users, and a user's sessions have to be ended on demand.
+- The role assignment list for Helpdesk Administrator did not contain Miszel (search for "Miszel" returned "Nie znaleziono żadnych przypisań ról").
+- Two roles in Roles and administrators have similar names. I picked the one whose description says it can reset passwords for non-administrators and which is marked as privileged. The other one deals with support tickets and service health.
 
-## Fix and verification
+## Steps
 
-1. Users > Miszel > Revoke sessions > confirm. Result in the audit log on 16.12.2026 at 00:45:53: Update user and Update StsRefreshTok... (both Success).
-2. Roles and administrators > Administrator pomocy technicznej (Helpdesk Administrator) > Add assignments > Miszel > Add.
-3. Role assignments list now shows Miszel: type User, scope Directory.
-4. Audit log on 16.12.2026 at 20:26:37: Add member to role, category RoleManagement, status Success.
+1. Entra admin center > Roles and administrators > Helpdesk Administrator > Assignments > Add assignments.
+2. Select user Miszel > confirm.
+3. Check the assignment list: Miszel appears with type User and scope Directory.
+4. Users > Miszel > Revoke sessions > confirm (clicked twice).
+5. Monitoring & health > Audit logs > Refresh, then check the new entries.
 
-## Evidence
+## Evidence (audit log, 16.12.2026, local time)
 
-| Time | Activity | Category | Result |
-|---|---|---|---|
-| 16.12.2026 00:45:53 | Update StsRefreshTok... | UserManagement | Success |
-| 16.12.2026 00:45:53 | Update user | UserManagement | Success |
-| 16.12.2026 20:26:37 | Add member to role | RoleManagement | Success |
+| Time | Service | Category | Activity | Status |
+|---|---|---|---|---|
+| 20:26:37 | Core Directory | RoleManagement | Add member to role | Success |
+| 20:27:18 | Core Directory | UserManagement | Update StsRefreshTok... | Success |
+| 20:27:18 | Core Directory | UserManagement | Update user | Success |
+| 20:27:24 | Core Directory | UserManagement | Update StsRefreshTok... | Success |
+| 20:27:24 | Core Directory | UserManagement | Update user | Success |
+
+Two sets of session entries match the two clicks on Revoke sessions. The activity name `Update StsRefreshTok...` is shortened in the portal view.
+
+## What the log entries mean
+
+- `Add member to role` records the role assignment.
+- `Update StsRefreshTok...` and `Update user` record the reset of the user's token validity, so refresh tokens issued earlier stop working.
+- Entries appeared about one minute after the action. The audit log has some latency, so refresh before concluding that nothing happened.
 
 ## Lessons learned
 
-- Give the smallest role that does the job. Helpdesk Administrator resets passwords for non-admin users, so Global Administrator is not needed.
-- Two roles can have similar names. Read the description before assigning.
-- Revoking sessions invalidates refresh tokens and forces a new sign-in. Use it after a lost device, a leak or offboarding.
+- Give the smallest role that does the job. Helpdesk Administrator is enough for password resets of non-admin users, so Global Administrator is not needed.
+- Read the role description. Two roles can have very similar names.
+- Helpdesk Administrator is a privileged role. Remove it when the task ends.
+- Revoke sessions kills refresh tokens and browser sessions. An already issued access token can keep working until it expires.
 - Every admin action leaves an audit log entry, which is the proof for the ticket.
 
 ## Prevention
 
-Review role assignments regularly, assign roles to a group where possible, remove a role when the task ends, and use a separate admin account for admin tasks.
+Review role assignments regularly, assign roles to groups where possible, remove roles when they are no longer needed, and use a separate admin account for admin work.
 
 ## Limitations
 
-I did not test signing in as Miszel after the revocation. I did not test whether Miszel can reset another user's password with the new role. The sessions were revoked before the role was assigned, so the log shows two separate actions in that order. The test used a cloud-only lab account.
+- I did not test signing in as Miszel after revoking sessions.
+- I did not test whether Miszel can reset another user's password with the new role.
+- Sessions were revoked twice, so the log shows two sets of entries.
+- Cloud-only lab account. Synced (hybrid) accounts follow different rules for password and account fixes.
 
-## Troubleshooting playbook (PL)
+## Related
 
-Cel: nadać użytkownikowi rolę o najmniejszych uprawnieniach i odwołać jego sesje.
+- `012-entra-password-reset-audit-log.md`: password reset of the same lab user, with its audit entries.
 
-### 1. Stan wyjściowy
+## Screenshots
 
-Użytkownik > Przypisane role. Oczekiwany wynik: brak ról.
-
-### 2. Odwołanie sesji
-
-Użytkownik > Odwołaj sesje > potwierdź. Oczekiwany wynik: komunikat o powodzeniu.
-
-### 3. Przypisanie roli
-
-Role i administratorzy > Administrator pomocy technicznej (opis: może resetować hasła użytkownikom niebędącym administratorami) > Dodaj przypisania > wybierz użytkownika > Dodaj. Oczekiwany wynik: użytkownik na liście przypisań roli.
-
-### 4. Weryfikacja
-
-Dzienniki inspekcji > Odśwież. Oczekiwany wynik: wpisy Update StsRefreshTok..., Update user oraz Add member to role ze stanem Success.
-
-### 5. Sprzątanie
-
-Po teście możesz usunąć rolę (Usuń przypisania). Przed publikacją zrzutów zasłoń identyfikator obiektu i adres e-mail.
+- Role assignments list for Helpdesk Administrator showing Miszel.
+- Audit log with the five entries above. E-mail addresses and object IDs are hidden.
