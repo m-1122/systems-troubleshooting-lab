@@ -16,16 +16,17 @@ No real user was affected.
 
 ## Starting point
 
-- The role assignment list for Helpdesk Administrator did not contain Miszel (search for "Miszel" returned "Nie znaleziono żadnych przypisań ról").
+- The role assignment list for Helpdesk Administrator did not contain Miszel.
 - Two roles in Roles and administrators have similar names. I picked the one whose description says it can reset passwords for non-administrators and which is marked as privileged. The other one deals with support tickets and service health.
 
 ## Steps
 
 1. Entra admin center > Roles and administrators > Helpdesk Administrator > Assignments > Add assignments.
 2. Select user Miszel > confirm.
-3. Check the assignment list: Miszel appears with type User and scope Directory.
+3. Check Miszel's Assigned roles: Helpdesk Administrator, scope Directory, assignment path Direct.
 4. Users > Miszel > Revoke sessions > confirm (clicked twice).
 5. Monitoring & health > Audit logs > Refresh, then check the new entries.
+6. Cleanup: remove the role assignment after the test.
 
 ## Evidence (audit log, 16.12.2026, local time)
 
@@ -36,20 +37,22 @@ No real user was affected.
 | 20:27:18 | Core Directory | UserManagement | Update user | Success |
 | 20:27:24 | Core Directory | UserManagement | Update StsRefreshTok... | Success |
 | 20:27:24 | Core Directory | UserManagement | Update user | Success |
+| 20:33:55 | Core Directory | RoleManagement | Remove member fro... | Success |
 
-Two sets of session entries match the two clicks on Revoke sessions. The activity name `Update StsRefreshTok...` is shortened in the portal view.
+Two sets of session entries match the two clicks on Revoke sessions. Activity names are shortened in the portal view.
 
 ## What the log entries mean
 
 - `Add member to role` records the role assignment.
 - `Update StsRefreshTok...` and `Update user` record the reset of the user's token validity, so refresh tokens issued earlier stop working.
+- `Remove member fro...` records the removal of the role during cleanup.
 - Entries appeared about one minute after the action. The audit log has some latency, so refresh before concluding that nothing happened.
 
 ## Lessons learned
 
 - Give the smallest role that does the job. Helpdesk Administrator is enough for password resets of non-admin users, so Global Administrator is not needed.
 - Read the role description. Two roles can have very similar names.
-- Helpdesk Administrator is a privileged role. Remove it when the task ends.
+- Helpdesk Administrator is a privileged role, so I removed it after the test.
 - Revoke sessions kills refresh tokens and browser sessions. An already issued access token can keep working until it expires.
 - Every admin action leaves an audit log entry, which is the proof for the ticket.
 
@@ -70,5 +73,10 @@ Review role assignments regularly, assign roles to groups where possible, remove
 
 ## Screenshots
 
-- Role assignments list for Helpdesk Administrator showing Miszel.
-- Audit log with the five entries above. E-mail addresses and object IDs are hidden.
+Role assigned to Miszel (state before the cleanup):
+
+![Role assignment: Helpdesk Administrator](images/013-role-assignment.png)
+
+Audit log: role assigned, sessions revoked twice, role removed:
+
+![Audit log](images/013-audit-log.png)
