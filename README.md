@@ -10,7 +10,7 @@ The repository demonstrates technical troubleshooting, identity administration i
 |---|---|---|
 | [IT Support & Troubleshooting](tickets/) | Windows/Linux troubleshooting, services, permissions, networking, Entra ID administration, audit evidence | 13 documented tickets |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing triage, social-engineering analysis, identity security, user communication, escalation | Synthetic case studies and proposed runbooks |
-| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Evidence-based comparison with Polish IT Support and junior security vacancies | Dated market snapshot and skills roadmap |
+| [Helpdesk Operations Toolkit](support-operations/README.md) | Ticket lifecycle, priority, escalation, and draft read-only PowerShell diagnostics | Templates and a script to validate in a lab |\n| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Evidence-based comparison with Polish IT Support and junior security vacancies | Dated market snapshot and skills roadmap |
 
 ## Target role
 
@@ -60,7 +60,7 @@ The security work is intentionally separate from tickets. It focuses on how a he
 | Incident response | First-line response when a user clicked a suspicious link |
 | Human factors | Cognitive ergonomics, non-blaming communication, checklists, and escalation controls |
 
-[Open the Security Lab](security-lab/README.md) · [Read the evidence and quality standard](security-lab/METHODOLOGY.md)
+[Open the Security Lab](security-lab/README.md) · [Helpdesk Operations Toolkit](support-operations/README.md) · [Evidence and quality standard](security-lab/METHODOLOGY.md)
 
 ## Evidence integrity
 
@@ -77,7 +77,7 @@ Synthetic scenarios are not presented as live incidents. Proposed runbooks are n
 ## Skills and tools represented
 
 - Linux: SSH, permissions, systemd, journal logs, process and disk troubleshooting.
-- Windows: file permissions, WSL, and PowerShell-based diagnostics where documented.
+- Windows: file permissions and WSL; a draft read-only PowerShell endpoint snapshot is provided but has not yet been validated in the lab.
 - Networking: local name resolution, ports, and connectivity checks.
 - Identity: Microsoft Entra ID password reset, role assignment, session revocation, and audit-log review in a test tenant.
 - Security analysis: sender and domain review, email authentication concepts, phishing indicators, MFA fatigue, identity triage, and incident handoff.
@@ -86,7 +86,7 @@ Synthetic scenarios are not presented as live incidents. Proposed runbooks are n
 ## Current development priorities
 
 1. Build more Windows 11 and Microsoft 365 end-user support cases.
-2. Add safe, read-only PowerShell diagnostics with sample output.
+2. Validate the draft read-only PowerShell diagnostic in a Windows VM and add sanitized sample output.
 3. Exercise ticket lifecycle concepts: impact, urgency, priority, user updates, SLA awareness, and closure.
 4. Gain authorized hands-on exposure to Intune and Microsoft Defender in a lab.
 5. Exercise identity and security log analysis before positioning for SOC L1 roles.
