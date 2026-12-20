@@ -21,7 +21,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [004 — Stopped Ubuntu web service](tickets/004-ubuntu-stopped-web-service.md) | Service state, systemd, logs, and functional verification | Reproduced in personal lab |
 | [007 — Web-service port conflict](tickets/007-ubuntu-web-service-port-conflict.md) | Listening ports, process identification, and service troubleshooting | Reproduced in personal lab |
 | [010 — Inode exhaustion](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Distinguishing filesystem capacity from inode exhaustion | Reproduced in personal lab |
-| [011 — High CPU process](tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |
+| [011 — High CPU process](tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |\n| [Linux Operations 001 — Base triage](linux-operations/001-read-only-ubuntu-triage.md) | Read-only OS, filesystem, inode, and process snapshot | Executed in Ubuntu 24.04.3 LTS |\n| [Linux Operations 002 — systemd status](linux-operations/002-testweb-systemd-status-check.md) | Read-only inspection of a loaded but stopped systemd unit | Executed twice; no state change |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
@@ -42,7 +42,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 - Human-factors controls such as checklists, clear handoffs, and reducing cognitive load.
 
 ### Tools and validation status
-- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully in Ubuntu 24.04.3 LTS; the optional service and network modes remain untested. [Read the observed run](linux-operations/001-read-only-ubuntu-triage.md).
+- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice and documented. The network-details option remains untested. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md) and [service-state evidence](linux-operations/002-testweb-systemd-status-check.md).
 - [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): draft only; not yet run and validated in the author's Windows lab.
 
 ### Not claimed as hands-on experience
@@ -61,7 +61,7 @@ A simulated case is not presented as a real incident. A draft script is not pres
 
 ## Current development priorities
 
-1. Test the Linux triage helper's optional service and network modes; validate the Windows helper in a disposable VM and publish sanitized output.
+1. Test the Linux triage helper's optional network mode; validate the Windows helper in a disposable VM and publish sanitized output.
 2. Add a backup-and-restore exercise with checksum verification.
 3. Build a local monitoring/service-health exercise.
 4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
