@@ -90,13 +90,13 @@ $serviceResult = Get-CheckResult -Name 'SelectedServices' -Action {
     $serviceNames = @('Spooler', 'BITS', 'wuauserv')
 
     foreach ($serviceName in $serviceNames) {
-        $service = Get-Service -Name $serviceName -ErrorAction SilentlyContinue
+        $service = Get-CimInstance -ClassName Win32_Service -Filter "Name='$serviceName'"
 
         if ($null -eq $service) {
             [pscustomobject]@{
                 ServiceName = $serviceName
                 Found       = $false
-                Status      = 'Not found or access unavailable'
+                Status      = 'Not found'
                 StartType   = $null
             }
         }
@@ -104,8 +104,8 @@ $serviceResult = Get-CheckResult -Name 'SelectedServices' -Action {
             [pscustomobject]@{
                 ServiceName = $service.Name
                 Found       = $true
-                Status      = [string]$service.Status
-                StartType   = [string]$service.StartType
+                Status      = [string]$service.State
+                StartType   = [string]$service.StartMode
             }
         }
     }
