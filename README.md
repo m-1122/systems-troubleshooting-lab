@@ -10,7 +10,8 @@ The repository demonstrates technical troubleshooting, identity administration i
 |---|---|---|
 | [IT Support & Troubleshooting](tickets/) | Windows/Linux troubleshooting, services, permissions, networking, Entra ID administration, audit evidence | 13 documented tickets |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing triage, social-engineering analysis, identity security, user communication, escalation | Synthetic case studies and proposed runbooks |
-| [Helpdesk Operations Toolkit](support-operations/README.md) | Ticket lifecycle, priority, escalation, and draft read-only PowerShell diagnostics | Templates and a script to validate in a lab |\n| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Evidence-based comparison with Polish IT Support and junior security vacancies | Dated market snapshot and skills roadmap |
+| [Helpdesk Operations Toolkit](support-operations/README.md) | Ticket lifecycle, priority, escalation, and draft read-only PowerShell diagnostics | Templates and a script to validate in a lab 
+| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Evidence-based comparison with Polish IT Support and junior security vacancies | Dated market snapshot and skills roadmap |
 
 ## Target role
 
