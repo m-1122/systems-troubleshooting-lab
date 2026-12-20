@@ -11,8 +11,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, three executed triage reports, and a read-only helper script |
 | [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
-| [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM ticket template, priority/escalation guide, and draft Windows endpoint diagnostics |
-| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Dated comparison with Polish IT Support and junior Linux/security job requirements |
+| [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM templates, priority/escalation guidance, and an executed Windows endpoint triage script |
 
 ## Selected practical work
 
@@ -25,6 +24,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [Linux Operations 001 — Base triage](linux-operations/001-read-only-ubuntu-triage.md) | Read-only OS, filesystem, inode, and process snapshot | Executed in Ubuntu 24.04.3 LTS |
 | [Linux Operations 002 — systemd and endpoint check](linux-operations/002-testweb-systemd-status-check.md) | Diagnosed stopped service, verified HTTP recovery, and restored stopped state | HTTP 200 OK during test; inactive after cleanup |
 | [Linux Operations 003 — Network triage](linux-operations/003-read-only-network-triage.md) | Interface state, routes, listening sockets, and service state | Optional network mode executed; private details sanitized |
+| [Windows Operations 001 — Local endpoint triage](support-operations/windows/001-local-endpoint-triage.md) | Local disk capacity and selected Windows service-state collection | Executed with Windows PowerShell 5.1; network collection skipped |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
@@ -34,6 +34,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 
 ### Demonstrated in personal labs
 - Linux SSH access, file permissions, systemd services, journal logs, name resolution, listening ports, filesystem/inode checks, network interface and route inspection, and process troubleshooting.
+- Windows PowerShell endpoint inventory: local disk capacity and selected service state.
 - Windows file permissions and WSL-related troubleshooting.
 - Microsoft Entra ID password-reset and role-management exercises, with audit-log review in a test tenant.
 - Structured technical documentation: symptoms, diagnostic steps, evidence, cause, remediation, verification, and limitations.
@@ -46,8 +47,8 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 
 ### Tools and validation status
 - [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice; optional `--include-network` mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP `200 OK` check after starting the test service, a final stop with `inactive` and failed endpoint connection, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
-- [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): draft only; not yet run and validated in the author's Windows lab.
-
+- [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): initial local run succeeded for the supplied disk and selected-service output; network collection was skipped. [Read Windows triage evidence](support-operations/windows/001-local-endpoint-triage.md).
+ 
 ### Not claimed as hands-on experience
 Docker, Ansible, MySQL administration, Nginx/HAProxy, enterprise monitoring, Intune, Microsoft Defender, ServiceNow, and SIEM platforms are learning targets unless a future case explicitly documents an authorized test.
 
@@ -64,7 +65,7 @@ A simulated case is not presented as a real incident. A draft script is not pres
 
 ## Current development priorities
 
-1. Validate the Windows helper in a disposable VM and publish sanitized output.
+1. Complete Windows endpoint triage validation, including review of the OS section and optional network collection after explicit authorization.
 2. Add a backup-and-restore exercise with checksum verification.
 3. Build a local monitoring/service-health exercise.
 4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
@@ -75,7 +76,7 @@ A simulated case is not presented as a real incident. A draft script is not pres
 
 - `tickets/` — technical support incidents and troubleshooting exercises.
 - `linux-operations/` — Linux operations index, case template, and read-only helper script.
-- `support-operations/` — ITSM process templates and Windows triage helper.
+- `support-operations/` — ITSM process templates, PowerShell helper, and Windows triage evidence.
 - `security-lab/` — defensive security, social engineering, identity security, and human factors.
 - `research/` — dated employer and skills research for the Polish market.
 
