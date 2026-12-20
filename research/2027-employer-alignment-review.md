@@ -2,20 +2,21 @@
 
 **Research snapshot:** 20 December 2026  
 **Planning horizon:** Q1–Q4 2027  
-**Primary target:** IT Support / Service Desk L1 with endpoint and identity-security capability  
-**Secondary direction:** Security Operations / SOC L1, after additional hands-on log and SIEM practice
+**Primary target:** Junior Linux Administrator / Linux Operations Support and IT Support / Service Desk L1  
+**Differentiator:** Identity security, phishing triage, and human-centered support  
+**Longer-term direction:** Security Operations / SOC L1 after further hands-on log and SIEM practice
 
 > This is a dated market snapshot, not a guarantee of future hiring demand. Job advertisements are a small sample, not a statistically representative survey of every Polish employer. Verify that each vacancy is still open before applying.
 
 ## 1. Executive conclusion
 
-The strongest portfolio position is not "generic helpdesk" and not "junior penetration tester". It is:
+The strongest portfolio position is not "generic helpdesk" and not "junior penetration tester". It is a practical support/operations profile with two entry routes:
 
-**IT Support / Service Desk analyst who can troubleshoot endpoints, manage identity-related requests safely, document evidence, communicate with non-technical users, and perform first-line security triage within an approved runbook.**
+**Route A — Junior Linux Administrator / Linux Operations Support:** Linux troubleshooting, services, logs, permissions, networking, basic scripting, monitoring mindset, documentation, and willingness to learn under senior supervision.
 
-This bridges the work already documented in the tickets directory with the new defensive security lab.
+**Route B — IT Support / Service Desk L1:** Windows and Microsoft 365 support, identity requests, user communication, ticket lifecycle, documentation, and security-aware escalation.
 
-A live junior vacancy in Gliwice combines Windows 11, Microsoft 365, Active Directory, Intune, endpoint patching, Entra ID, MFA, first-line Microsoft Defender alert triage, asset records, and knowledge-base documentation. A separate Associate SOC Analyst vacancy in Kraków emphasizes phishing and other alert triage, initial investigation, ticket documentation, escalation, and incident-response support.
+The current Linux lab is especially relevant to a junior Linux role that explicitly accepts personal or project experience. Security remains a differentiator: it should strengthen the support profile, not distract from evidence of core technical operations.
 
 ## 2. Market conditions entering 2027
 
@@ -31,7 +32,23 @@ Sources:
 
 ## 3. Employer sample: what actual vacancies ask for
 
-### A. Valiant TMS Polska — IT Service Desk Specialist, Gliwice
+### A. Wazdan — Junior Linux Administrator, Opole
+
+The official Wazdan career page currently lists this as a full-time, on-site junior role in Opole, with B2B or contract-of-mandate forms. It asks for basic Linux administration experience and explicitly welcomes 1–2 years of internship, project, or private experience. It also names analytical problem-solving, basic ICT security knowledge, and willingness to cooperate during emergency situations.
+
+The listed work split is unusually useful for portfolio planning:
+- 40% call handling and first-line support.
+- 30% support in design and documentation.
+- 20% scripts and simple automation.
+- 10% implementation of new solutions under senior supervision.
+
+The employer describes a small team and direct support from experienced colleagues. The technology list includes Linux, Git, MySQL, Docker, Ansible, Nginx, HAProxy, Corosync/Pacemaker, Nagios, Cloudflare CDN, ELK, and Jira/Confluence.
+
+**Portfolio fit:** existing tickets already demonstrate Linux SSH, permissions, systemd, logs, name resolution, port conflicts, filesystem capacity, and process troubleshooting. The next valuable evidence is backup/restore verification, basic monitoring, Git workflow, and one small Nginx or Docker lab. Ansible and MySQL should be marked as learning targets until tested. Ask the recruiter about emergency availability, on-call expectations, training, and the practical meaning of the contract options.
+
+Source: [Wazdan — Junior Linux Administrator (official career page)](https://wazdan.com/kariera/junior-linux-administrator)
+
+### B. Valiant TMS Polska — IT Service Desk Specialist, Gliwice
 
 The listing was published on 11 December 2026 and showed an application window through 10 January 2027. It is labelled junior, but asks for at least one year of IT user-support and hardware-troubleshooting experience. It also asks for English at B1 or higher and an English CV.
 
@@ -48,7 +65,7 @@ Responsibilities and requirements include:
 
 Source: [The:Protocol — IT Service Desk Specialist, Valiant TMS Polska, Gliwice](https://theprotocol.it/szczegoly/praca/it-service-desk-specialist-gliwice-portowa-16-l,oferta,01000000-3008-0b5b-7168-08df57844058)
 
-### B. Danaher — Associate SOC Analyst, Kraków
+### C. Danaher — Associate SOC Analyst, Kraków
 
 The advertised entry-level role focuses on:
 - Monitoring and triaging phishing, malware, endpoint, identity, network, and other security alerts.
@@ -63,7 +80,7 @@ Preferred experience includes SIEM/SOAR, EDR, email security, cloud security, ne
 
 Source: [Danaher — Associate SOC Analyst, Kraków](https://danaher.wd1.myworkdayjobs.com/danaherjobs/job/Krakow-Poland/Associate-SOC-Analyst--f-m-d-_R1318093)
 
-### C. Hays Poland — Service Desk Analyst role profile
+### D. Hays Poland — Service Desk Analyst role profile
 
 The current Service Desk Analyst role profile highlights Windows 10/11, Microsoft 365, Active Directory and Entra ID, Intune, VPN/Wi-Fi/DNS/DHCP, ITSM tools such as ServiceNow or Freshservice, ITIL processes, SLAs, incident/request/problem/change handling, knowledge-base documentation, onboarding, and collaboration with infrastructure and security teams. The example profile asks for at least two years' experience, so it is a benchmark for progression rather than a claim that every item is mandatory for a first job.
 
@@ -96,20 +113,22 @@ These are stronger than course-completion claims because they are concrete artif
 
 ## 6. Highest-value gaps to close
 
-Prioritized for the primary Service Desk / IT Support target:
+Prioritized for the Junior Linux Operations and Service Desk entry routes:
 
 ### Priority 0 — before applying widely
-1. Windows 11 user-support cases: profile, update, disk, printer, application, network, and Event Viewer issues.
-2. Microsoft 365 support scenarios: Outlook/Teams sign-in, mailbox or client configuration symptoms, license/access checks, and safe escalation.
-3. Ticket operations: impact/urgency, priority, SLA awareness, status updates, user communication, handoff, and closure criteria.
-4. PowerShell fundamentals: read-only host, service, network, disk, event-log, and process diagnostics.
-5. Identity procedures: verify requester, least privilege, MFA recovery boundaries, audit evidence, and joiner/mover/leaver workflow.
+1. Validate the draft Linux triage helper and publish sanitized command output from the Ubuntu lab.
+2. Complete a backup-and-restore exercise with checksum and restore verification.
+3. Build a monitoring exercise for disk usage, service availability, and CPU, with documented alert thresholds.
+4. Build Windows 11 and Microsoft 365 user-support cases: profile, updates, disk, application sign-in, and safe escalation.
+5. Demonstrate Git basics through a documented branch, commit, pull request, review, and rollback workflow.
+6. Keep identity procedures strong: requester verification, least privilege, MFA recovery boundaries, audit evidence, and joiner/mover/leaver workflow.
 
-### Priority 1 — strongest differentiators
-1. Intune concepts and a clearly labelled lab or design exercise for enrollment, compliance, patch status, and device ownership.
-2. Microsoft Defender-style first-line alert triage using synthetic or authorized lab evidence.
-3. Email security: message headers, Message-ID, sender/reply-path checks, SPF/DKIM/DMARC interpretation, URL/attachment handling, and reporting.
-4. Incident handoffs that distinguish observed facts, hypotheses, confidence, actions taken, and actions requiring authorization.
+### Priority 1 — role-specific technical breadth
+1. Nginx in a local lab: virtual host, service status, logs, port binding, and one intentionally introduced configuration fault.
+2. Docker basics: run a local container, inspect logs, port mappings, and restart behavior.
+3. Ansible basics: automate a harmless configuration task in disposable VMs and document check mode.
+4. MySQL basics: create a disposable database, back it up, restore it elsewhere, and verify the result.
+5. Windows and Microsoft 365: Intune concepts, patch status, device ownership, and Defender-style first-line alert triage with synthetic or authorized evidence.
 
 ### Priority 2 — for a later SOC L1 move
 1. Read-only sign-in and endpoint log investigation.
@@ -150,7 +169,7 @@ NIST NICE provides a common language for describing work roles and the knowledge
 
 Recommended headline:
 
-**IT Support / Service Desk | Windows & Linux Troubleshooting | Entra ID & Identity Security | Phishing Triage | Human-Centered Support**
+**Junior IT Support / Linux Operations | Linux & Windows Troubleshooting | System Services and Logs | Entra ID | Security-Aware User Support**
 
 Use this only as a portfolio direction, not as a claim of mastery in every listed technology. In a CV, separate:
 - **Demonstrated in own lab:** link to completed, reproducible tickets.
