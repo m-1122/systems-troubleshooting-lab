@@ -24,7 +24,7 @@ Ticket 010 reproduces an inode exhaustion error on a small, isolated ext4 filesy
 | 008 | Typo in the `testweb` `ExecStart` path | Ubuntu | systemd status `203/EXEC` | [008](tickets/008-ubuntu-web-service-config-typo.md) |
 | 009 | Nonexistent user in the `testweb` `User=` setting | Ubuntu | systemd status `217/USER` | [009](tickets/009-ubuntu-web-service-wrong-user.md) |
 | 010 | Inode exhaustion with free data space | Ubuntu | `No space left on device`; `df -i` showed 0 free inodes | [010](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) |
-| 011 | One process using a full CPU core | Ubuntu (WSL) | `yes` at 99.9% CPU in `ps`; stopped with `kill` | [011](tickets/011-ubuntu-high-cpu-runaway-process.md) |
+| 011 | One process using a full CPU core | Ubuntu (WSL) | `yes` at 99.9% CPU in `ps`; stopped with `kill` | [011](tickets/011-ubuntu-high-cpu-runaway-process.md) |\n| 012 | Entra ID password reset verified in audit logs | Microsoft Entra ID | Password reset and related audit events | [012](tickets/012-entra-password-reset-audit-log.md) |\n| 013 | Entra ID Helpdesk Administrator role and session revocation | Microsoft Entra ID | Least-privilege role assignment, session revocation, and cleanup | [013](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) |
 
 ## Skills demonstrated
 
@@ -36,13 +36,13 @@ Ticket 010 reproduces an inode exhaustion error on a small, isolated ext4 filesy
 - Checking Windows disk usage and comparing file hashes in PowerShell.
 - Distinguishing disk-block usage from inode usage with `df -h` and `df -i`.
 - Verifying the configured user and executable path for a systemd service.
-- Finding a CPU-heavy process with `ps` and `top` and stopping it with `kill`.
+- Finding a CPU-heavy process with `ps` and `top` and stopping it with `kill`.\n- Reviewing Microsoft Entra ID password-reset and role-management audit events.\n- Applying least-privilege principles to helpdesk roles and documenting session-revocation actions.
 
 ## How tickets are structured
 
 The layout varies between tickets. The more detailed service and inode tickets use sections such as Scenario, Symptom and diagnosis, Root cause, Fix and verification, Lessons learned, Prevention, and Limitations. Several tickets also include a Polish troubleshooting playbook (`Troubleshooting playbook (PL)`); not every ticket contains every section.
 
-## Lab setup
+## Security analysis and human factors\n\nThe repository also contains a separate defensive security portfolio for phishing analysis, social engineering, identity security, and helpdesk incident response. These case studies are kept outside `tickets/` because they document security analysis and human-factor scenarios rather than general troubleshooting tickets.\n\n[Open Security Analysis & Human Factors Lab](security-lab/README.md)\n\n## Lab setup
 
 - Ubuntu-lab is named as the environment in several Ubuntu tickets.
 - The `testweb` service is described as a Python HTTP server bound to `127.0.0.1:8080`.
