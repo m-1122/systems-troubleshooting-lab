@@ -8,7 +8,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 
 | Area | What you can review |
 |---|---|
-| [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, operational case template, and a draft read-only triage script |
+| [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, an executed base-mode triage report, and a read-only helper script |
 | [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
 | [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM ticket template, priority/escalation guide, and draft Windows endpoint diagnostics |
@@ -41,8 +41,8 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 - First-line incident intake, evidence preservation, escalation, and non-blaming user communication.
 - Human-factors controls such as checklists, clear handoffs, and reducing cognitive load.
 
-### Draft tools — validation still required
-- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): Bash syntax checked; not yet run and validated in the author's Ubuntu lab.
+### Tools and validation status
+- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully in Ubuntu 24.04.3 LTS; the optional service and network modes remain untested. [Read the observed run](linux-operations/001-read-only-ubuntu-triage.md).
 - [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): draft only; not yet run and validated in the author's Windows lab.
 
 ### Not claimed as hands-on experience
@@ -61,7 +61,7 @@ A simulated case is not presented as a real incident. A draft script is not pres
 
 ## Current development priorities
 
-1. Validate the Linux and Windows triage scripts in disposable VMs and publish sanitized output.
+1. Test the Linux triage helper's optional service and network modes; validate the Windows helper in a disposable VM and publish sanitized output.
 2. Add a backup-and-restore exercise with checksum verification.
 3. Build a local monitoring/service-health exercise.
 4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
