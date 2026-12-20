@@ -2,12 +2,14 @@
 
 Defensive cases involving authentication, account recovery, MFA, privileged access, and suspicious sign-ins.
 
-## Suggested topics
+## Cases
 
-1. MFA fatigue: repeated unexpected prompts and the user's report.
-2. Suspicious sign-in: reviewing sign-in context and deciding when to escalate.
-3. Password reset: identity verification before account recovery.
-4. Session response: understanding when an authorized session revocation may be appropriate.
+- [001 — Suspicious sign-in triage](001-suspicious-sign-in-triage.md): proposed read-only workflow and KQL example; query not executed.
+
+## Relevant existing IT Support tickets
+
+- [012 — Entra ID password reset and audit-log verification](../../tickets/012-entra-password-reset-audit-log.md)
+- [013 — Helpdesk Administrator role, session revocation, and cleanup](../../tickets/013-entra-helpdesk-role-and-revoke-sessions.md)
 
 ## Principles
 
