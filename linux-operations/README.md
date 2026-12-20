@@ -13,13 +13,13 @@ A practical collection of Linux troubleshooting and junior operations exercises.
 | Port conflicts | [Ticket 007 — web-service port conflict](../tickets/007-ubuntu-web-service-port-conflict.md) | Reproduced in lab |
 | Service execution and identity | [Ticket 008 — incorrect ExecStart](../tickets/008-ubuntu-web-service-config-typo.md), [Ticket 009 — incorrect service user](../tickets/009-ubuntu-web-service-wrong-user.md) | Reproduced in lab |
 | Filesystem capacity | [Ticket 010 — inode exhaustion](../tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Reproduced in lab |
-| Process troubleshooting | [Ticket 011 — high CPU process](../tickets/011-ubuntu-high-cpu-runaway-process.md) | Reproduced in lab |
+| Process troubleshooting | [Ticket 011 — high CPU process](../tickets/011-ubuntu-high-cpu-runaway-process.md) | Reproduced in lab |\n| Read-only endpoint triage | [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) | Base mode executed successfully; optional modes not yet tested |
 
 ## Read-only triage helper
 
 [linux-triage.sh](scripts/linux-triage.sh) collects basic local system information: OS and kernel version, uptime, filesystem and inode usage, CPU-heavy processes, and — only when explicitly requested — network configuration and listening TCP sockets. It can optionally inspect one systemd unit.
 
-**Status: draft; syntax-checked with Bash, not yet validated by the author in the target Ubuntu lab.** Run it only on a personal test machine or an environment where you have permission. Review the script before execution and redact host, process, IP, route, and socket information before sharing output.
+**Validation status:** the default/base mode has now been executed successfully in the author's Ubuntu 24.04.3 LTS VM. It collected OS, kernel, uptime, filesystem, inode, and process information and reached the completion message without reporting a configuration change. The optional `--service` and `--include-network` modes have not yet been tested. See [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) for the actual results and limitations. Run it only on a personal test machine or an environment where you have permission. Review the script before execution and redact host, process, IP, route, and socket information before sharing output.
 
 Example:
 
