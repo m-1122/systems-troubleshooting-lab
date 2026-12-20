@@ -2,6 +2,10 @@
 
 This section focuses on the first-line response when a user reports a possible security incident.
 
+## Cases
+
+- [001 — User clicked a suspicious link](001-user-clicked-suspicious-link.md): proposed first-line intake, evidence preservation, escalation, and closure workflow.
+
 ## First-response workflow
 
 1. **Listen and establish the timeline.** Ask what happened and when, without blaming the user.
@@ -11,10 +15,6 @@ This section focuses on the first-line response when a user reports a possible s
 5. **Protect the account through approved procedures.** Escalate and use only authorized identity or endpoint actions.
 6. **Communicate clearly.** Tell the user what to do next and how updates will be provided.
 7. **Document and verify.** Record actions, results, escalation, and any unverified assumptions.
-
-## Case template
-
-For a completed case, document scenario, user impact, evidence, actions, escalation, verification, lessons learned, and limitations.
 
 ## Important boundary
 
