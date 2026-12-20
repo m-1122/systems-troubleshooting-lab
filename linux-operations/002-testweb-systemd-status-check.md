@@ -1,15 +1,15 @@
 # 002: systemd status and endpoint check for the testweb service
 
-**Status:** Observed execution in personal lab — read-only service-state and endpoint checks completed  
+**Status:** Observed execution in personal lab — stopped-state diagnosis and successful HTTP verification after service start  
 **Date:** 2026-12-20  
 **Environment:** Ubuntu 24.04.3 LTS VM, reached through SSH  
-**Tools:** `linux-triage.sh` with `--service testweb`; `curl`
+**Tools:** `linux-triage.sh` with `--service testweb`; `curl`; `systemctl`
 
 ## Objective
 
-Inspect the systemd state of the existing `testweb` unit and check whether its local HTTP endpoint accepts a connection, without starting, stopping, enabling, or modifying the service.
+Inspect the systemd state of the existing `testweb` unit, verify the local HTTP endpoint while the service is stopped, then start the test service in the authorized personal lab and confirm that the endpoint responds.
 
-## Commands executed
+## 1. Read-only inspection while stopped
 
 The service-state command was run twice:
 
@@ -31,7 +31,7 @@ Collection timestamps reported by the VM:
 - 2026-12-20 16:04:57 UTC
 - 2026-12-20 16:05:13 UTC
 
-The local endpoint was then checked while the unit was still inactive:
+The local endpoint was checked while the unit was inactive:
 
 ```bash
 curl -i --max-time 3 http://127.0.0.1:8080/
@@ -43,54 +43,91 @@ Observed output:
 curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
 ```
 
+This showed that no process accepted a TCP connection on `127.0.0.1:8080` at that time.
+
+## 2. Start the test service and verify the endpoint
+
+In the authorized personal lab, the service was then started with:
+
+```bash
+sudo systemctl start testweb
+```
+
+The local HTTP endpoint was checked again:
+
+```bash
+curl -i --max-time 3 http://127.0.0.1:8080/
+```
+
+Observed response:
+
+```http
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.12.3
+Date: Sun, 20 Dec 2026 16:10:18 GMT
+Content-type: text/html
+Content-Length: 11
+Last-Modified: Fri, 04 Dec 2026 15:43:42 GMT
+
+testweb OK
+```
+
+The request received HTTP `200 OK`, and the response body was `testweb OK`. This confirms that the local endpoint accepted the connection and returned the expected test content after the service was started.
+
+The HTTP response identifies the server as Python's `SimpleHTTP/0.6` running on Python 3.12.3.
+
 ## Interpretation
 
 | Field | Observed value | Meaning |
 |---|---|---|
 | `LoadState` | `loaded` | systemd has loaded the unit definition |
-| `ActiveState` | `inactive` | The service is not currently active |
-| `SubState` | `dead` | No running service process is reported for this unit |
+| `ActiveState` | `inactive` | The service was not active during the initial inspection |
+| `SubState` | `dead` | No running service process was reported during the initial inspection |
 | `UnitFileState` | `static` | The unit is not configured as an enableable unit in the usual way |
 
 The `static` state is not, by itself, a service failure. The earlier [Ticket 004 — Ubuntu web service stopped](../tickets/004-ubuntu-stopped-web-service.md) documents that this lab unit has no `[Install]` section and is started manually with `systemctl start testweb`. That is consistent with the `static` state shown here.
 
-The `curl` command exited with code 7 because it could not establish a TCP connection to `127.0.0.1:8080`. At the time of the check, the local endpoint did not accept a connection on that address and port. This is consistent with the systemd output showing the `testweb` unit as `inactive/dead`.
+The first `curl` attempt failed because the service was stopped. After the service was started, the second `curl` request returned HTTP `200 OK` and the expected response body. The before/after results are consistent with the service state being the reason the endpoint was initially unavailable.
 
-No HTTP response or status code was received: the connection failed before an HTTP exchange could take place. This check does not establish whether the application would respond correctly after the service is started.
+The systemd properties were not collected again after the start command in this exercise; the post-start verification was performed at the application endpoint using `curl`.
 
 ## Relationship to existing work
 
-This case extends Ticket 004 in two ways:
-- The helper's optional systemd inspection reads the unit state and key properties.
-- A local `curl` request checks whether the expected HTTP endpoint currently accepts a connection.
-
-Together, the observations are consistent: the unit is loaded but stopped, and the local endpoint does not accept a connection while it is stopped.
+This case extends Ticket 004 by using the triage helper's optional systemd inspection and recording a functional before/after endpoint test. It demonstrates a basic troubleshooting sequence:
+1. Inspect service state without changing the system.
+2. Check the endpoint and capture the connection failure.
+3. Start the authorized test service.
+4. Repeat the endpoint check and verify the HTTP response.
 
 ## Scope and limitations
 
+This exercise:
+- Read the systemd unit state twice without modifying it.
+- Tested the local endpoint while the unit was stopped.
+- Started the test service in the personal lab using `sudo systemctl start testweb`.
+- Verified a successful HTTP response after the start.
+
 This exercise did **not**:
-- Start or stop the service.
 - Enable the service at boot.
-- Read the unit file contents during these commands.
-- Inspect recent service logs.
+- Change the unit file or application configuration.
+- Inspect recent service logs during this sequence.
 - Inspect network interfaces, routes, or listening sockets.
-- Verify the HTTP response after starting the service.
+- Test access from another machine or from outside the VM.
 
-The `curl` request did not establish a connection, so application-level behavior was not tested. No root cause beyond the observed stopped service state is claimed.
+The successful check is limited to the local endpoint `127.0.0.1:8080`. It does not establish external network reachability or production readiness.
 
-## Next verification steps
+## Further verification
 
-In a separate, explicitly authorized lab exercise, the analyst can:
-1. Inspect the unit definition with `systemctl cat testweb`.
-2. Read recent logs with `journalctl -u testweb -n 30 --no-pager`.
-3. If the goal is to test the running application, start the lab service with the authorized state-changing command `sudo systemctl start testweb`.
-4. Check the state with `systemctl status testweb --no-pager`.
-5. Retry `curl -i --max-time 3 http://127.0.0.1:8080/` and document the HTTP response, if one is returned.
+For a deeper follow-up, an analyst could:
+1. Confirm the resulting service state with `systemctl status testweb --no-pager`.
+2. Inspect the unit definition with `systemctl cat testweb`.
+3. Review recent logs with `journalctl -u testweb -n 30 --no-pager`.
+4. Test the endpoint from another authorized machine if remote access is part of the requirement.
 
-The start command above is a proposed next step only; it was not run during this exercise.
+These are proposed follow-up checks; they were not performed as part of this case.
 
 ## Result
 
-**Read-only service-state inspection: successful. Endpoint connectivity check: attempted; connection refused while the service was inactive.**
+**Stopped-state diagnosis: successful. Recovery action in the personal lab: performed. Local endpoint verification after start: successful (HTTP 200 OK).**
 
-The helper read the `testweb` systemd state consistently on two consecutive runs. The subsequent local `curl` request could not connect to port 8080, which is consistent with the stopped state. No service state or system configuration was changed.
+The service was initially loaded but inactive/dead, and the endpoint refused a connection. After starting the test service, the local endpoint returned HTTP `200 OK` with the body `testweb OK`. The service was not enabled at boot and no unit or application configuration was changed.
