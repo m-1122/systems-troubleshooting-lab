@@ -8,7 +8,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 
 | Area | What you can review |
 |---|---|
-| [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, an executed base-mode triage report, and a read-only helper script |
+| [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, three executed triage reports, and a read-only helper script |
 | [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
 | [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM ticket template, priority/escalation guide, and draft Windows endpoint diagnostics |
@@ -24,6 +24,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [011 — High CPU process](tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |
 | [Linux Operations 001 — Base triage](linux-operations/001-read-only-ubuntu-triage.md) | Read-only OS, filesystem, inode, and process snapshot | Executed in Ubuntu 24.04.3 LTS |
 | [Linux Operations 002 — systemd and endpoint check](linux-operations/002-testweb-systemd-status-check.md) | Diagnosed a stopped service; verified the local endpoint after starting it | HTTP 200 OK; body `testweb OK` |
+| [Linux Operations 003 — Network triage](linux-operations/003-read-only-network-triage.md) | Interface state, routes, listening sockets, and service state | Optional network mode executed; private details sanitized |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
@@ -32,7 +33,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 ## Competencies represented
 
 ### Demonstrated in personal labs
-- Linux SSH access, file permissions, systemd services, journal logs, name resolution, listening ports, filesystem/inode checks, and process troubleshooting.
+- Linux SSH access, file permissions, systemd services, journal logs, name resolution, listening ports, filesystem/inode checks, network interface and route inspection, and process troubleshooting.
 - Windows file permissions and WSL-related troubleshooting.
 - Microsoft Entra ID password-reset and role-management exercises, with audit-log review in a test tenant.
 - Structured technical documentation: symptoms, diagnostic steps, evidence, cause, remediation, verification, and limitations.
@@ -44,7 +45,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 - Human-factors controls such as checklists, clear handoffs, and reducing cognitive load.
 
 ### Tools and validation status
-- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice and documented. The service was initially inactive and the endpoint refused a connection; after starting the test service, a repeated local `curl` request returned HTTP `200 OK` with body `testweb OK`. The network-details option remains untested. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md) and [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md).
+- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice; optional `--include-network` mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP `200 OK` check after starting the test service, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
 - [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): draft only; not yet run and validated in the author's Windows lab.
 
 ### Not claimed as hands-on experience
@@ -63,7 +64,7 @@ A simulated case is not presented as a real incident. A draft script is not pres
 
 ## Current development priorities
 
-1. Test the Linux triage helper's optional network mode; validate the Windows helper in a disposable VM and publish sanitized output.
+1. Validate the Windows helper in a disposable VM and publish sanitized output.
 2. Add a backup-and-restore exercise with checksum verification.
 3. Build a local monitoring/service-health exercise.
 4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
