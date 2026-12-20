@@ -119,7 +119,7 @@ Prioritized for the primary Service Desk / IT Support target:
 
 ## 7. Human factors: the differentiator, applied responsibly
 
-NIST's human-centered cybersecurity work discusses psychological stressors, cognitive overload, decision fatigue, and the risk of mistakes when people are overloaded or multitasking. NIST also describes phishing difficulty as depending on both email characteristics and the recipient's context. A 2026 NIST study involving more than 50,000 employees reinforces the need to examine real reporting and detection behavior rather than assume that one obvious-looking cue explains every decision.
+NIST's human-centered cybersecurity work discusses psychological stressors, cognitive overload, decision fatigue, and the risk of mistakes when people are overloaded or multitasking. NIST also describes phishing difficulty as depending on both email characteristics and the recipient's context. A 2026 NIST study with Walmart's security research team examined 26 phishing cues among more than 50,000 employees; the simulated campaign recorded a 16.81% reporting rate and a 7.22% click rate. Those figures describe that specific study, not a universal benchmark or a score for judging individual employees.
 
 Translate psychology into engineering controls:
 - Use short checklists and structured intake fields to reduce memory load.
@@ -130,7 +130,7 @@ Translate psychology into engineering controls:
 - Make the safe action the easiest action: report, preserve, verify, escalate.
 - Measure useful outcomes such as report quality, time to triage, completeness of evidence, and correct escalation — not just course completion or click rates.
 
-This is human-factors engineering, not clinical assessment. Do not diagnose users, infer a person's mental state from one incident, or collect sensitive psychological or health information in this portfolio.
+This is human-factors engineering, not a standalone neurobiology qualification and not a clinical assessment. The sampled job descriptions ask for analytical thinking, communication, user support, and procedure-following; they do not ask for neurobiology as a separate credential. Treat psychology as a practical differentiator in workflow design and user communication. Do not diagnose users, infer a person's mental state from one incident, or collect sensitive psychological or health information in this portfolio.
 
 Sources:
 - [NIST SP 1332 — Minding the Gaps in Human-Centered Cybersecurity (April 2025)](https://doi.org/10.6028/NIST.SP.1332)
