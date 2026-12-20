@@ -1,6 +1,11 @@
 # Social Engineering Analysis
 
-This section studies how attackers exploit trust, authority, urgency, fear, familiarity, and routine support processes. The focus is defensive: recognize manipulation, verify identity, and follow approved procedures.
+This section studies how attackers exploit trust, authority, urgency, fear, familiarity, repetition, and routine support processes. The focus is defensive: recognize observable tactics, verify identity, and follow approved procedures.
+
+## Cases
+
+- [001 — Helpdesk impersonation](001-simulated-helpdesk-impersonation.md): a fictional password-reset request that attempts to bypass verification.
+- [002 — MFA fatigue](002-mfa-fatigue-tabletop.md): repeated unexpected prompts combined with a caller's pressure to approve one.
 
 ## Helpdesk-focused patterns
 
@@ -20,6 +25,6 @@ This section studies how attackers exploit trust, authority, urgency, fear, fami
 5. Do not bypass approval, dual-control, or escalation requirements because of urgency.
 6. Record the request, checks performed, outcome, and escalation.
 
-## Case template
+## Human-factors principle
 
-Use [the case template](CASE-TEMPLATE.md) for a completed scenario. Cases should be tabletop exercises or clearly authorized simulations, not live deception against real employees.
+Analyze the interaction and the process, not a person's personality. A trustworthy support process makes reporting easy, does not punish users for asking for help, and gives analysts a clear checklist when a caller applies pressure.
