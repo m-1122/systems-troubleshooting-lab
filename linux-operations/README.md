@@ -14,7 +14,8 @@ A practical collection of Linux troubleshooting and junior operations exercises.
 | Service execution and identity | [Ticket 008 — incorrect ExecStart](../tickets/008-ubuntu-web-service-config-typo.md), [Ticket 009 — incorrect service user](../tickets/009-ubuntu-web-service-wrong-user.md) | Reproduced in lab |
 | Filesystem capacity | [Ticket 010 — inode exhaustion](../tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Reproduced in lab |
 | Process troubleshooting | [Ticket 011 — high CPU process](../tickets/011-ubuntu-high-cpu-runaway-process.md) | Reproduced in lab 
-| Read-only endpoint triage | [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) | Base mode executed successfully |\n| systemd service inspection | [002 — testweb systemd status check](002-testweb-systemd-status-check.md) | Optional service mode executed twice; read-only |
+| Read-only endpoint triage | [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) | Base mode executed successfully 
+| systemd service inspection | [002 — testweb systemd status check](002-testweb-systemd-status-check.md) | Optional service mode executed twice; read-only |
 
 ## Read-only triage helper
 
