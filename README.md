@@ -1,106 +1,79 @@
-# Systems Troubleshooting & Security Operations Portfolio
+# IT Support & Linux Operations Lab
 
-A practical portfolio for **IT Support / Service Desk L1**, with a progression toward **Endpoint & Identity Security** and first-line security operations.
+A hands-on portfolio for **Junior IT Support, Service Desk L1, Linux Support, and Junior Linux Administrator** roles.
 
-The repository demonstrates technical troubleshooting, identity administration in a test tenant, security analysis exercises, and evidence-led user support. It is organized into two distinct work areas: technical support tickets and a defensive security lab.
+The central focus is practical troubleshooting: identify the symptom, collect evidence, test a hypothesis, apply an authorized fix, and verify the result. Security analysis and human factors provide an additional strength without replacing the technical support foundation.
 
-## Portfolio at a glance
+## Start here
 
-| Work area | What it demonstrates | Contents |
-|---|---|---|
-| [IT Support & Troubleshooting](tickets/) | Windows/Linux troubleshooting, services, permissions, networking, Entra ID administration, audit evidence | 13 documented tickets |
-| [Security Analysis & Human Factors](security-lab/README.md) | Phishing triage, social-engineering analysis, identity security, user communication, escalation | Synthetic case studies and proposed runbooks |
-| [Helpdesk Operations Toolkit](support-operations/README.md) | Ticket lifecycle, priority, escalation, and draft read-only PowerShell diagnostics | Templates and a script to validate in a lab 
-| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Evidence-based comparison with Polish IT Support and junior security vacancies | Dated market snapshot and skills roadmap |
-
-## Target role
-
-**IT Support / Service Desk L1 with endpoint and identity-security awareness.**
-
-The portfolio is designed to show a support analyst who can:
-- Diagnose user and system problems methodically.
-- Explain technical issues in clear language.
-- Handle identity-related requests with verification and least privilege.
-- Preserve evidence and document actions.
-- Recognize suspicious user, email, endpoint, and identity activity.
-- Follow runbooks, respect authorization boundaries, and escalate accurately.
-
-This is a portfolio direction, not a claim of production experience in every product listed.
-
-## IT Support & Troubleshooting
-
-The tickets cover Ubuntu/Linux, Windows, WSL, networking, service troubleshooting, and Microsoft Entra ID.
-
-| Number | Topic | System | Evidence |
-|---:|---|---|---|
-| 001 | Local and remote SSH access | Ubuntu / Windows | SSH connectivity and VirtualBox/Tailscale access |
-| 002 | Ubuntu file read permissions | Ubuntu | Linux file permissions |
-| 003 | Windows file write permissions | Windows | Windows ACLs |
-| 004 | Stopped web service | Ubuntu | systemd service state and logs |
-| 005 | Incorrect local host mapping | Ubuntu | Name resolution |
-| 006 | Low Windows disk space preventing WSL swap creation | Windows / WSL | Disk troubleshooting |
-| 007 | Web-service port conflict | Ubuntu | Listening ports and process checks |
-| 008 | Incorrect systemd executable path | Ubuntu | Service configuration |
-| 009 | Nonexistent service account | Ubuntu | systemd user configuration |
-| 010 | Inode exhaustion with free data space | Ubuntu | Disk blocks versus inode capacity |
-| 011 | High-CPU process | Ubuntu / WSL | Process diagnosis and termination |
-| 012 | Entra ID password reset and audit verification | Microsoft Entra ID | Password-reset audit evidence |
-| 013 | Helpdesk role, session revocation, and cleanup | Microsoft Entra ID | Least privilege and audit evidence |
-
-[Browse all troubleshooting tickets](tickets/)
-
-## Security Analysis & Human Factors
-
-The security work is intentionally separate from tickets. It focuses on how a helpdesk analyst receives a report, assesses evidence, supports a user, and hands an incident to the right team.
-
-| Area | Evidence in this repository |
+| Area | What you can review |
 |---|---|
-| Phishing analysis | Synthetic email analysis and enterprise phishing triage runbook |
-| Social engineering | Helpdesk impersonation and MFA-fatigue tabletop scenarios |
-| Identity security | Proposed read-only suspicious sign-in investigation and KQL example |
-| Incident response | First-line response when a user clicked a suspicious link |
-| Human factors | Cognitive ergonomics, non-blaming communication, checklists, and escalation controls |
+| [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, operational case template, and a draft read-only triage script |
+| [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
+| [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
+| [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM ticket template, priority/escalation guide, and draft Windows endpoint diagnostics |
+| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Dated comparison with Polish IT Support and junior Linux/security job requirements |
 
-[Open the Security Lab](security-lab/README.md) · [Helpdesk Operations Toolkit](support-operations/README.md) · [Evidence and quality standard](security-lab/METHODOLOGY.md)
+## Selected practical work
 
-## Evidence integrity
+| Case | What it demonstrates | Evidence |
+|---|---|---|
+| [004 — Stopped Ubuntu web service](tickets/004-ubuntu-stopped-web-service.md) | Service state, systemd, logs, and functional verification | Reproduced in personal lab |
+| [007 — Web-service port conflict](tickets/007-ubuntu-web-service-port-conflict.md) | Listening ports, process identification, and service troubleshooting | Reproduced in personal lab |
+| [010 — Inode exhaustion](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Distinguishing filesystem capacity from inode exhaustion | Reproduced in personal lab |
+| [011 — High CPU process](tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |
+| [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
+| [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
-The repository distinguishes between different levels of work:
+[Browse all 13 support tickets](tickets/)
 
-- **Demonstrated in own lab:** actions and outputs documented from a controlled environment.
-- **Reproduced:** a fault or configuration was recreated with repeatable steps.
-- **Simulated/tabletop:** a fictional scenario used to demonstrate reasoning and response.
-- **Proposed/not executed:** a runbook or query design that has not been run.
-- **Not tested:** a result that has not been independently verified.
+## Competencies represented
 
-Synthetic scenarios are not presented as live incidents. Proposed runbooks are not presented as hands-on experience with production Microsoft Defender, Intune, ServiceNow, or Sentinel.
+### Demonstrated in personal labs
+- Linux SSH access, file permissions, systemd services, journal logs, name resolution, listening ports, filesystem/inode checks, and process troubleshooting.
+- Windows file permissions and WSL-related troubleshooting.
+- Microsoft Entra ID password-reset and role-management exercises, with audit-log review in a test tenant.
+- Structured technical documentation: symptoms, diagnostic steps, evidence, cause, remediation, verification, and limitations.
 
-## Skills and tools represented
+### Security analysis and human factors
+- Synthetic phishing-email analysis and social-engineering tabletop cases.
+- Helpdesk identity-verification principles and MFA-fatigue awareness.
+- First-line incident intake, evidence preservation, escalation, and non-blaming user communication.
+- Human-factors controls such as checklists, clear handoffs, and reducing cognitive load.
 
-- Linux: SSH, permissions, systemd, journal logs, process and disk troubleshooting.
-- Windows: file permissions and WSL; a draft read-only PowerShell endpoint snapshot is provided but has not yet been validated in the lab.
-- Networking: local name resolution, ports, and connectivity checks.
-- Identity: Microsoft Entra ID password reset, role assignment, session revocation, and audit-log review in a test tenant.
-- Security analysis: sender and domain review, email authentication concepts, phishing indicators, MFA fatigue, identity triage, and incident handoff.
-- Operations: structured tickets, evidence handling, verification, limitations, and escalation.
+### Draft tools — validation still required
+- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): Bash syntax checked; not yet run and validated in the author's Ubuntu lab.
+- [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): draft only; not yet run and validated in the author's Windows lab.
+
+### Not claimed as hands-on experience
+Docker, Ansible, MySQL administration, Nginx/HAProxy, enterprise monitoring, Intune, Microsoft Defender, ServiceNow, and SIEM platforms are learning targets unless a future case explicitly documents an authorized test.
+
+## How to read the evidence
+
+This repository separates:
+- **Reproduced:** a fault or configuration was recreated in a personal lab.
+- **Observed:** evidence captured directly from an authorized environment.
+- **Simulated/tabletop:** fictional scenario used to demonstrate reasoning.
+- **Proposed:** runbook, query, or script not yet executed.
+- **Not tested:** outcome not independently verified.
+
+A simulated case is not presented as a real incident. A draft script is not presented as production automation. No production employment experience is implied by personal lab work.
 
 ## Current development priorities
 
-1. Build more Windows 11 and Microsoft 365 end-user support cases.
-2. Validate the draft read-only PowerShell diagnostic in a Windows VM and add sanitized sample output.
-3. Exercise ticket lifecycle concepts: impact, urgency, priority, user updates, SLA awareness, and closure.
-4. Gain authorized hands-on exposure to Intune and Microsoft Defender in a lab.
-5. Exercise identity and security log analysis before positioning for SOC L1 roles.
+1. Validate the Linux and Windows triage scripts in disposable VMs and publish sanitized output.
+2. Add a backup-and-restore exercise with checksum verification.
+3. Build a local monitoring/service-health exercise.
+4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
+5. Add Windows 11 and Microsoft 365 support scenarios.
+6. Continue phishing and identity-security analysis as a differentiator.
 
-## Lab setup
+## Repository structure
 
-- Ubuntu-lab is named as the environment in several Ubuntu tickets.
-- The test web service is described as a Python HTTP server bound to 127.0.0.1:8080.
-- Ticket 001 describes VirtualBox NAT forwarding from Windows 127.0.0.1:2222 to Ubuntu port 22, and remote access through Tailscale.
-- Ticket 010 uses an isolated, loop-mounted ext4 image for the inode exercise.
-- Ticket 006 describes launching Ubuntu in WSL on a Windows host.
-- Ticket 011 was run in Ubuntu under WSL.
+- \`tickets/\` — technical support incidents and troubleshooting exercises.
+- \`linux-operations/\` — Linux operations index, case template, and read-only helper script.
+- \`support-operations/\` — ITSM process templates and Windows triage helper.
+- \`security-lab/\` — defensive security, social engineering, identity security, and human factors.
+- \`research/\` — dated employer and skills research for the Polish market.
 
-## Contact and review
-
-This repository is a learning and demonstration portfolio. All future case studies should follow the [Security Lab Methodology](security-lab/METHODOLOGY.md), protect private information, and distinguish observed evidence from simulation or proposal.
+All demonstrations are performed in personal or authorized lab environments. Sensitive identifiers, credentials, tokens, and private infrastructure details must not be published.
