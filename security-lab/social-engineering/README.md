@@ -1,0 +1,25 @@
+# Social Engineering Analysis
+
+This section studies how attackers exploit trust, authority, urgency, fear, familiarity, and routine support processes. The focus is defensive: recognize manipulation, verify identity, and follow approved procedures.
+
+## Helpdesk-focused patterns
+
+- **Impersonation:** a caller claims to be an employee, manager, or external provider.
+- **Pretexting:** the caller invents a plausible story to obtain access or a change.
+- **Authority pressure:** the caller claims that a senior person has approved an exception.
+- **Urgency:** the caller demands an immediate password reset or MFA change.
+- **Process bypass:** the caller asks the analyst to skip identity verification.
+- **MFA manipulation:** the user is pressured to approve an unexpected prompt or disclose a code.
+
+## Defensive verification principles
+
+1. Use only the organization's approved identity-verification process.
+2. Do not rely on caller ID, display names, familiarity, job title, or knowledge of internal details as proof of identity.
+3. Call back using a trusted number already stored in the organization's directory, not a number supplied during the request.
+4. Never ask a user to disclose a password or one-time authentication code.
+5. Do not bypass approval, dual-control, or escalation requirements because of urgency.
+6. Record the request, checks performed, outcome, and escalation.
+
+## Case template
+
+Use [the case template](CASE-TEMPLATE.md) for a completed scenario. Cases should be tabletop exercises or clearly authorized simulations, not live deception against real employees.
