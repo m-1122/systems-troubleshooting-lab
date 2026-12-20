@@ -15,18 +15,16 @@ This lab complements the repository's Windows/Linux troubleshooting tickets. It 
 
 ## Cases
 
-Cases will be added as they are completed and validated. A planned case is not evidence of a test that has already been performed.
-
-| ID | Case | Status |
+| Area | Case | Status |
 |---|---|---|
-| 001 | Phishing email analysis | Planned |
-| 002 | Helpdesk impersonation and identity verification | Planned |
-| 003 | MFA fatigue and suspicious sign-in report | Planned |
-| 004 | User clicked a suspicious link: helpdesk response | Planned |
+| Phishing analysis | [001 — Simulated phishing email analysis](phishing-analysis/001-simulated-phishing-email-analysis.md) | Completed — synthetic tabletop |
+| Social engineering | [001 — Simulated helpdesk impersonation](social-engineering/001-simulated-helpdesk-impersonation.md) | Completed — synthetic tabletop |
+| Identity security | MFA fatigue and suspicious sign-in report | Planned |
+| Incident response | User clicked a suspicious link: helpdesk response | Planned |
 
 ## Method
 
-Each completed case should distinguish clearly between:
+Each completed case distinguishes clearly between:
 
 - **Scenario:** a simulated or observed situation.
 - **Evidence:** the exact artifacts available for review.
@@ -46,5 +44,5 @@ Each completed case should distinguish clearly between:
 
 ## Relationship to the main lab
 
-- [IT support troubleshooting tickets](../tickets/README.md)
+- [IT support troubleshooting tickets](../tickets/)
 - [Repository overview](../README.md)
