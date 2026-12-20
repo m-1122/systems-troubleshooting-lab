@@ -23,7 +23,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [010 — Inode exhaustion](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Distinguishing filesystem capacity from inode exhaustion | Reproduced in personal lab |
 | [011 — High CPU process](tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |
 | [Linux Operations 001 — Base triage](linux-operations/001-read-only-ubuntu-triage.md) | Read-only OS, filesystem, inode, and process snapshot | Executed in Ubuntu 24.04.3 LTS |
-| [Linux Operations 002 — systemd and endpoint check](linux-operations/002-testweb-systemd-status-check.md) | Diagnosed a stopped service; verified the local endpoint after starting it | HTTP 200 OK; body `testweb OK` |
+| [Linux Operations 002 — systemd and endpoint check](linux-operations/002-testweb-systemd-status-check.md) | Diagnosed stopped service, verified HTTP recovery, and restored stopped state | HTTP 200 OK during test; inactive after cleanup |
 | [Linux Operations 003 — Network triage](linux-operations/003-read-only-network-triage.md) | Interface state, routes, listening sockets, and service state | Optional network mode executed; private details sanitized |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
@@ -45,7 +45,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 - Human-factors controls such as checklists, clear handoffs, and reducing cognitive load.
 
 ### Tools and validation status
-- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice; optional `--include-network` mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP `200 OK` check after starting the test service, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
+- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice; optional `--include-network` mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP `200 OK` check after starting the test service, a final stop with `inactive` and failed endpoint connection, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
 - [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): draft only; not yet run and validated in the author's Windows lab.
 
 ### Not claimed as hands-on experience
