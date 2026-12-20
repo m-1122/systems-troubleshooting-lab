@@ -15,13 +15,13 @@ A practical collection of Linux troubleshooting and junior operations exercises.
 | Filesystem capacity | [Ticket 010 — inode exhaustion](../tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Reproduced in lab |
 | Process troubleshooting | [Ticket 011 — high CPU process](../tickets/011-ubuntu-high-cpu-runaway-process.md) | Reproduced in lab |
 | Read-only endpoint triage | [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) | Base mode executed successfully |
-| systemd and endpoint inspection | [002 — testweb systemd and endpoint check](002-testweb-systemd-status-check.md) | Service mode executed twice; curl attempted while service was stopped |
+| systemd and endpoint inspection | [002 — testweb systemd and endpoint check](002-testweb-systemd-status-check.md) | Service mode executed twice; diagnosed stopped endpoint; HTTP 200 OK after service start |
 
 ## Read-only triage helper
 
 [linux-triage.sh](scripts/linux-triage.sh) collects basic local system information: OS and kernel version, uptime, filesystem and inode usage, CPU-heavy processes, and — only when explicitly requested — network configuration and listening TCP sockets. It can optionally inspect one systemd unit.
 
-**Validation status:** the default/base mode has now been executed successfully in the author's Ubuntu 24.04.3 LTS VM. It collected OS, kernel, uptime, filesystem, inode, and process information and reached the completion message without reporting a configuration change. The optional `--service` mode has now been executed twice against `testweb` and is documented in [002 — testweb systemd and endpoint check](002-testweb-systemd-status-check.md). A separate `curl` request to `127.0.0.1:8080` was attempted while the unit was inactive and could not establish a connection. The `--include-network` mode remains untested. See [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) for the base-mode results. Run it only on a personal test machine or an environment where you have permission. Review the script before execution and redact host, process, IP, route, and socket information before sharing output.
+**Validation status:** the default/base mode has now been executed successfully in the author's Ubuntu 24.04.3 LTS VM. It collected OS, kernel, uptime, filesystem, inode, and process information and reached the completion message without reporting a configuration change. The optional `--service` mode has now been executed twice against `testweb` and is documented in [002 — testweb systemd and endpoint check](002-testweb-systemd-status-check.md). The service was initially inactive and the local endpoint refused a connection; after the test service was started, a repeat `curl` request returned HTTP `200 OK` and the body `testweb OK`. The `--include-network` mode remains untested. See [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) for the base-mode results. Run it only on a personal test machine or an environment where you have permission. Review the script before execution and redact host, process, IP, route, and socket information before sharing output.
 
 Example:
 
