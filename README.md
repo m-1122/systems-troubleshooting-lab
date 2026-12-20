@@ -12,6 +12,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
 | [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM templates, priority/escalation guidance, and an executed Windows endpoint triage script |
+| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Dated comparison with Polish IT Support and junior Linux/security job requirements |
 
 ## Selected practical work
 
@@ -48,7 +49,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 ### Tools and validation status
 - [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional `--service testweb` mode executed twice; optional `--include-network` mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP `200 OK` check after starting the test service, a final stop with `inactive` and failed endpoint connection, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
 - [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): initial local run succeeded for the supplied disk and selected-service output; network collection was skipped. [Read Windows triage evidence](support-operations/windows/001-local-endpoint-triage.md).
- 
+
 ### Not claimed as hands-on experience
 Docker, Ansible, MySQL administration, Nginx/HAProxy, enterprise monitoring, Intune, Microsoft Defender, ServiceNow, and SIEM platforms are learning targets unless a future case explicitly documents an authorized test.
 
