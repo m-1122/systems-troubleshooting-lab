@@ -26,6 +26,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [Linux Operations 002 — systemd and endpoint check](linux-operations/002-testweb-systemd-status-check.md) | Diagnosed stopped service, verified HTTP recovery, and restored stopped state | HTTP 200 OK during test; inactive after cleanup |
 | [Linux Operations 003 — Network triage](linux-operations/003-read-only-network-triage.md) | Interface state, routes, listening sockets, and service state | Optional network mode executed; private details sanitized |
 | [Windows Operations 001 — Local endpoint triage](support-operations/windows/001-local-endpoint-triage.md) | Local disk capacity and selected Windows service-state collection | Executed with Windows PowerShell 5.1; network collection skipped |
+| [Windows Operations 002 — VirtualBox network driver investigation](support-operations/windows/002-virtualbox-network-driver-event-investigation.md) | Repeated driver event analysis, network adapter bindings, and evidence-based limitations | 12 events across six paired timestamps; root cause not established |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
