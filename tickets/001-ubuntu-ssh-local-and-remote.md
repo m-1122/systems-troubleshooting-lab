@@ -2,7 +2,7 @@
 
 ## Local access: Windows PowerShell to Ubuntu via VirtualBox NAT
 
-Status: Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ### Scenario
 
@@ -16,7 +16,7 @@ After the forwarding rule was added, `ssh -p 2222 USER@127.0.0.1` from Windows P
 
 ## Remote access: Windows laptop to Ubuntu via Tailscale
 
-Status: Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ### Scenario
 
