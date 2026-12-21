@@ -1,6 +1,6 @@
 # 011: Ubuntu runs slowly because one process uses a full CPU core
 
-Status: Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ## Scenario
 
