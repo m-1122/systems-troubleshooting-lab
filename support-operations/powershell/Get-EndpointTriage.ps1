@@ -11,7 +11,7 @@
     This script does not change system state, stop/start services, reset accounts,
     modify network settings, install software, or make remote connections.
 
-    Draft status: not yet validated in the author's Windows lab.
+    Validation status: initial local run completed in Windows PowerShell 5.1. Disk and selected-service collection returned the documented results. The OS section was not included in the shared output excerpt; network collection was skipped. Further validation is still required for those sections. See `../windows/001-local-endpoint-triage.md`.
 #>
 
 [CmdletBinding()]
@@ -157,11 +157,10 @@ Review the output before sharing it. Computer names, drive information,
 IP addresses, gateways, and DNS servers may identify an organization or device.
 Do not commit unredacted output to a public repository.
 
-Suggested lab validation:
-1. Run in a disposable Windows 10/11 VM.
-2. Confirm that the script makes no changes.
-3. Compare OS, disk, and service results with Windows tools.
-4. Run with and without -IncludeNetworkDetails.
-5. Record the PowerShell version and any errors.
-6. Publish only sanitized output and mark the test as reproduced.
+Further validation (not yet completed):
+1. Independently compare the OS section with Windows system information.
+2. Test the optional -IncludeNetworkDetails mode only in an authorized environment.
+3. Add basic checks for missing CIM results and command errors.
+4. Record PowerShell version and any errors.
+5. Publish only sanitized output.
 #>
