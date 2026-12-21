@@ -1,6 +1,6 @@
 # 005: Ubuntu — Incorrect IP Address in /etc/hosts
 
-Status: Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 Environment: Ubuntu-lab VM
 
