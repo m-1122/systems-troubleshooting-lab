@@ -13,13 +13,16 @@ A practical collection of Linux troubleshooting and junior operations exercises.
 | Port conflicts | [Ticket 007 — web-service port conflict](../tickets/007-ubuntu-web-service-port-conflict.md) | Reproduced in lab |
 | Service execution and identity | [Ticket 008 — incorrect ExecStart](../tickets/008-ubuntu-web-service-config-typo.md), [Ticket 009 — incorrect service user](../tickets/009-ubuntu-web-service-wrong-user.md) | Reproduced in lab |
 | Filesystem capacity | [Ticket 010 — inode exhaustion](../tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Reproduced in lab |
-| Process troubleshooting | [Ticket 011 — high CPU process](../tickets/011-ubuntu-high-cpu-runaway-process.md) | Reproduced in lab |\n| Read-only endpoint triage | [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) | Base mode executed successfully; optional modes not yet tested |
+| Process troubleshooting | [Ticket 011 — high CPU process](../tickets/011-ubuntu-high-cpu-runaway-process.md) | Reproduced in lab |
+| Read-only endpoint triage | [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) | Base mode executed successfully |
+| systemd and endpoint inspection | [002 — testweb systemd and endpoint check](002-testweb-systemd-status-check.md) | Diagnosed stopped endpoint; HTTP 200 OK after start; verified stopped again at cleanup |
+| Network and listening-socket triage | [003 — Read-only network triage](003-read-only-network-triage.md) | Optional network mode executed successfully; output sanitized |
 
 ## Read-only triage helper
 
 [linux-triage.sh](scripts/linux-triage.sh) collects basic local system information: OS and kernel version, uptime, filesystem and inode usage, CPU-heavy processes, and — only when explicitly requested — network configuration and listening TCP sockets. It can optionally inspect one systemd unit.
 
-**Validation status:** the default/base mode has now been executed successfully in the author's Ubuntu 24.04.3 LTS VM. It collected OS, kernel, uptime, filesystem, inode, and process information and reached the completion message without reporting a configuration change. The optional `--service` and `--include-network` modes have not yet been tested. See [001 — Read-only Ubuntu endpoint triage](001-read-only-ubuntu-triage.md) for the actual results and limitations. Run it only on a personal test machine or an environment where you have permission. Review the script before execution and redact host, process, IP, route, and socket information before sharing output.
+**Validation status:** the default/base mode has been executed successfully in the author's Ubuntu 24.04.3 LTS VM. The optional `--service` mode was executed twice against `testweb`; the unit was initially inactive and the local endpoint refused a connection, then returned HTTP `200 OK` with body `testweb OK` after the service was started. At the end of the exercise, the service was stopped again; `systemctl is-active` returned `inactive` and the local endpoint once more refused a connection. The optional `--include-network` mode was also executed successfully with `--service testweb`: it collected interface state, routes, and listening TCP sockets and completed without changing system configuration. The public report omits private addresses, gateway values, and exact private routes. See [001 — base-mode results](001-read-only-ubuntu-triage.md), [002 — service and endpoint evidence](002-testweb-systemd-status-check.md), and [003 — sanitized network evidence](003-read-only-network-triage.md). Run the helper only on a personal test machine or an environment where you have permission. Review the script before execution and redact host, process, IP, route, and socket information before sharing output.
 
 Example:
 
@@ -29,7 +32,7 @@ bash scripts/linux-triage.sh --service testweb
 bash scripts/linux-triage.sh --service testweb --include-network
 ```
 
-The script is read-only. It does not use sudo, install packages, change services, alter configuration, or connect to remote systems.
+The script is read-only. It does not use sudo, install packages, change services, alter configuration, or connect to remote systems. Service start/stop actions in the recorded lab were separate manual commands, not actions performed by the script.
 
 ## Next hands-on labs
 
