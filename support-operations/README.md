@@ -11,6 +11,7 @@ This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It 
 - [PowerShell endpoint triage script](powershell/Get-EndpointTriage.ps1): read-only collection of basic Windows endpoint information.
 - [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md): initial observed PowerShell 5.1 run with sanitized disk and selected-service findings.
 - [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md): recurring `VBoxNetLwf` event ID 12 evidence, current driver and adapter state, and investigation limits.
+- [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md): startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation; root cause remains unknown.
 
 ## Script validation status
 
@@ -27,6 +28,10 @@ A stopped service configured for manual start is not, on its own, evidence of a 
 ## Network-driver investigation status
 
 A separate read-only investigation recorded 12 `VBoxNetLwf` event ID 12 errors at six paired timestamps over seven days. The driver was `Running` when queried, and its network filter binding was enabled on four adapters. The user reported that Radmin VPN is no longer used and OpenVPN is used occasionally for TryHackMe labs. These observations do not establish a root cause or a user-visible network outage. No adapter binding or driver was changed. See [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md).
+
+## Unexpected-shutdown investigation status
+
+A read-only review found two Kernel-Power event ID 41 records with corresponding EventLog event ID 6008 entries. The event data contained zero bugcheck codes, and the selected event-correlation windows returned no BugCheck 1001 or WHEA-Logger records. These results do not identify the root cause. The Windows Diagnostics-Performance event query returned no event ID 100 records; a separate log-metadata query failed with an access-denied response, so log availability was not established. No remediation was attempted. See [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md).
 
 ## How to use this toolkit in a portfolio
 
