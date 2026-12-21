@@ -1,6 +1,6 @@
 # 012: Entra ID user needs a password reset, done by admin and verified in audit logs
 
-Status: Resolved — verified in audit log (sign-in test not performed)
+**Status:** Test-tenant exercise — password-reset audit event verified; sign-in test not performed
 
 ## Scenario
 

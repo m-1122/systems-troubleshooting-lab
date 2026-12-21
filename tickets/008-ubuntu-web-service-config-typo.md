@@ -1,6 +1,6 @@
 # 008: Ubuntu web service failed — typo in ExecStart path
 
-**Status:** Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ## Scenario
 In Ubuntu-lab, `testweb` runs as a systemd service (Python HTTP server on

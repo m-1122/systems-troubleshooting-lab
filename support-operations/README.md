@@ -15,7 +15,7 @@ This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It 
 
 ## Script validation status
 
-The PowerShell endpoint triage script has now been run locally in the author's Windows environment using Windows PowerShell 5.1. The supplied output confirms successful collection of the C: volume and selected service state. Network collection remained skipped. The first launch was blocked by the local execution policy; a process-scoped bypass was then used for the current session only. No machine-wide or user-wide execution-policy change is recorded.
+The PowerShell endpoint triage script has had an initial local run in the author's Windows environment using Windows PowerShell 5.1. The supplied output confirms successful collection of the C: volume and selected service state. Network collection remained skipped, and the OS section was not included in the shared output excerpt. The script is therefore partially validated, not fully validated. The first launch was blocked by the local execution policy; a process-scoped bypass was then used for the current session only. No machine-wide or user-wide execution-policy change is recorded.
 
 The initial run confirmed:
 - C: NTFS, 474.72 GB total, 74.61 GB free (15.7%).
@@ -23,7 +23,7 @@ The initial run confirmed:
 - BITS: Running / Automatic.
 - Windows Update (`wuauserv`): Stopped / Manual.
 
-A stopped service configured for manual start is not, on its own, evidence of a fault. See [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md) for the recorded evidence and limitations. The operating-system section was not included in the output excerpt supplied for documentation, so no Windows edition or uptime values are claimed.
+A stopped service configured for manual start is not, on its own, evidence of a fault. See [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md) for the recorded evidence and limitations. The operating-system section was not included in the output excerpt supplied for documentation, so no Windows edition or uptime values are claimed. Further validation of that section and the optional network mode remains open.
 
 ## Network-driver investigation status
 

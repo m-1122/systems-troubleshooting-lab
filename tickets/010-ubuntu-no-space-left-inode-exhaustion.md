@@ -1,6 +1,6 @@
 # 010: Ubuntu "No space left on device" while the disk has free space (inode exhaustion)
 
-**Status:** Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ## Scenario
 In Ubuntu-lab, I created a small isolated ext4 filesystem (a 20 MB image file mounted through a loop device at /mnt/lab) with a deliberately small number of inodes (`mkfs.ext4 -N 200`). I then created empty files until the system refused to create more. The test did not touch the system disk or the testweb service.

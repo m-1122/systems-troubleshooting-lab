@@ -1,6 +1,6 @@
 # 004: Ubuntu web service stopped
 
-Status: Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ## Scenario
 

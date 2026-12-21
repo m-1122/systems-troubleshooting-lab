@@ -1,6 +1,6 @@
 # 013: Entra ID least-privilege helpdesk role and session revocation
 
-**Status:** Resolved, verified in the audit log
+**Status:** Test-tenant exercise — role assignment and session-revocation audit events recorded; functional sign-in/session outcome not independently verified
 **Environment:** Microsoft Entra ID test tenant (own lab), cloud-only test user `Miszel`
 **Date:** 16.12.2026
 **Level:** L1/L2 helpdesk task

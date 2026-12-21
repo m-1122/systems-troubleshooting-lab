@@ -64,11 +64,11 @@ This repository separates:
 - **Proposed:** runbook, query, or script not yet executed.
 - **Not tested:** outcome not independently verified.
 
-A simulated case is not presented as a real incident. A draft script is not presented as production automation. No production employment experience is implied by personal lab work.
+A simulated case is not presented as a real incident. Lab exercises are labelled as reproduced in a personal or authorized environment; observed personal-device incidents are identified separately. No production employment experience is implied by personal lab work.
 
 ## Current development priorities
 
-1. Complete Windows endpoint triage validation, including review of the OS section and optional network collection after explicit authorization.
+1. Finish the remaining Windows endpoint triage validation: independently verify the OS section, test optional network collection only when authorized, and add basic error/parameter checks.
 2. Add a backup-and-restore exercise with checksum verification.
 3. Build a local monitoring/service-health exercise.
 4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
