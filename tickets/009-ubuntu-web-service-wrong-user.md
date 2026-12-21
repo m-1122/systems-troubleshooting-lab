@@ -1,6 +1,6 @@
 # 009: Ubuntu web service failed — nonexistent user in User=
 
-**Status:** Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ## Scenario
 In Ubuntu-lab, testweb runs as a systemd service (Python HTTP server on 127.0.0.1:8080, `User=marcin`). Before the simulation I confirmed the service worked (`active`, HTTP 200). I then changed `User=marcin` to `User=marcinx` (an account that does not exist), reloaded systemd and restarted the service.
