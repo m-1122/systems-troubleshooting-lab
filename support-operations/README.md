@@ -10,6 +10,7 @@ This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It 
 - [Priority and escalation matrix](PRIORITY-AND-ESCALATION.md): a sample decision aid for training; an employer's own policy and SLA always take precedence.
 - [PowerShell endpoint triage script](powershell/Get-EndpointTriage.ps1): read-only collection of basic Windows endpoint information.
 - [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md): initial observed PowerShell 5.1 run with sanitized disk and selected-service findings.
+- [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md): recurring `VBoxNetLwf` event ID 12 evidence, current driver and adapter state, and investigation limits.
 
 ## Script validation status
 
@@ -22,6 +23,10 @@ The initial run confirmed:
 - Windows Update (`wuauserv`): Stopped / Manual.
 
 A stopped service configured for manual start is not, on its own, evidence of a fault. See [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md) for the recorded evidence and limitations. The operating-system section was not included in the output excerpt supplied for documentation, so no Windows edition or uptime values are claimed.
+
+## Network-driver investigation status
+
+A separate read-only investigation recorded 12 `VBoxNetLwf` event ID 12 errors at six paired timestamps over seven days. The driver was `Running` when queried, and its network filter binding was enabled on four adapters. The user reported that Radmin VPN is no longer used and OpenVPN is used occasionally for TryHackMe labs. These observations do not establish a root cause or a user-visible network outage. No adapter binding or driver was changed. See [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md).
 
 ## How to use this toolkit in a portfolio
 
@@ -37,5 +42,5 @@ A stopped service configured for manual start is not, on its own, evidence of a 
 
 - Never run scripts on employer devices or networks without authorization.
 - The script does not reset passwords, change services, modify network settings, install software, or make remote connections.
-- Do not upload unredacted diagnostic output; hostnames, volume details, IP addresses, gateways, and DNS servers may be sensitive.
+- Do not upload unredacted diagnostic output; hostnames, volume details, IP addresses, gateways, DNS servers, and MAC addresses may be sensitive.
 - Follow the employer's actual priority model, escalation path, and SLA definitions.
