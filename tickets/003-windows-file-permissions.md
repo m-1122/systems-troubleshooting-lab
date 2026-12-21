@@ -1,6 +1,6 @@
 # 003: Windows file write denied
 
-Status: Resolved — verified
+**Status:** Personal lab exercise — reproduced and verified
 
 ## Symptom
 
