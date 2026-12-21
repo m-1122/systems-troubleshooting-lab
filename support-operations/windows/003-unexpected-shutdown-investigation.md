@@ -75,6 +75,46 @@ The records do **not** determine whether the original cause was a hang, crash, s
 
 No remediation was attempted. No power, sleep, driver, firmware, or event-log settings were changed.
 
+## Battery and power-configuration follow-up (2026-12-21)
+
+A Windows battery report was generated after the event-log review.
+
+### Battery condition
+
+| Field | Reported value |
+|---|---:|
+| Design capacity | 60,000 mWh |
+| Full charge capacity | 61,870 mWh |
+| Full charge capacity vs. design capacity | 103.1% |
+| Cycle count | 264 |
+
+The reported full-charge estimate is slightly above the nominal design capacity. This does not indicate a fault or prove that the battery is performing above its original specification; battery capacity values are estimates reported by the battery management system. The supplied data does not support a recommendation to replace the battery.
+
+### Timeline correlation
+
+For 15 December, the battery report recorded the system as suspended at 2% at 08:34:19, then active on AC at 1% at 16:24:43. Event 6008 reported the previous unexpected shutdown at 15:59:54, and Kernel-Power 41 was recorded at 16:24:35. This is a strong temporal indication that the battery may have depleted while the laptop was left suspended without AC power. The battery report and event timestamps do not independently prove the exact cause.
+
+For 17 December, the battery report showed the system suspended at 80% at 22:30 and active on AC at 80% at 23:19:57. Event 6008 reported the previous unexpected shutdown at 22:56:28. This record does not support a simple low-battery explanation for the 17 December event; its root cause remains unknown.
+
+### Preventive power-setting change
+
+The active power plan was `High performance`. Before the change, the DC (battery) configuration reported a low-battery threshold of 6%, a critical threshold of 2%, low-battery action `Do nothing`, and critical action `Hibernate`. Hibernation itself was disabled.
+
+The user enabled hibernation from an elevated PowerShell session with `powercfg /hibernate on`. A subsequent `powercfg /a` confirmed that Hibernate was available. Other standby states remained unavailable and Fast Startup remained disabled by system policy; neither was changed.
+
+The following DC settings were then configured and verified with `powercfg /query SCHEME_CURRENT SUB_BATTERY`:
+
+| Setting (DC / battery) | Verified value |
+|---|---:|
+| Low-battery notification | Enabled |
+| Low-battery threshold | 15% |
+| Critical-battery threshold | 7% |
+| Critical-battery action | Hibernate |
+
+The AC (plugged-in) settings were not changed. The low-battery action remains `Do nothing`; the enabled warning notification is intended to give the user an earlier indication to connect AC power. No forced drain test or hibernation cycle was performed, so functional activation at the threshold has not been independently tested.
+
+This is a preventive configuration improvement, not proof that both historical unexpected shutdowns have been fixed. The 15 December event is consistent with battery depletion while suspended; the 17 December event remains unexplained. No driver, firmware, Device Guard, or Fast Startup settings were changed.
+
 ## Result
 
 **Event collection and timeline correlation: successful. Root cause: unknown. User-visible impact and exact failure mechanism: not established.**
