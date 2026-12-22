@@ -1,5 +1,5 @@
 #requires -Version 5.1
-#requires -Modules @{ ModuleName = 'Pester'; ModuleVersion = '5.0.0' }
+#requires -Modules @{ ModuleName = 'Pester'; ModuleVersion = '6.0.0' }
 
 $scriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
 
