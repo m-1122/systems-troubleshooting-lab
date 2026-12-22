@@ -48,6 +48,8 @@ Open a new PowerShell session (or unload any already imported Pester module), th
 
 The tests use mocked CIM responses; they do not depend on the machine's actual disk capacity or service states. They do not execute the optional network collection.
 
+**Latest test evidence:** the suite was executed by the author in Windows PowerShell 5.1 with Pester 6.3.0. Result: 6 passed, 0 failed, 0 skipped. This validates the tested report logic with mocked CIM data; it does not replace a live run against the author's actual endpoint.
+
 ### Run a local triage
 
 Review the script before running it, then use an authorized local Windows endpoint:
