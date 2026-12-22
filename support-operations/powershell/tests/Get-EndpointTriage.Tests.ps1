@@ -1,11 +1,15 @@
 #requires -Version 5.1
 #requires -Modules @{ ModuleName = 'Pester'; ModuleVersion = '6.0.0' }
 
-Describe 'Get-EndpointTriage.ps1' {
-    BeforeAll {
-        $scriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
-    }
+BeforeAll {
+    $scriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
 
+    if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+        throw "The endpoint triage script was not found at: $scriptPath"
+    }
+}
+
+Describe 'Get-EndpointTriage.ps1' {
     BeforeEach {
         Mock Get-CimInstance {
             switch ($ClassName) {
