@@ -4,37 +4,95 @@
     Collects a read-only Windows endpoint snapshot for authorized helpdesk triage.
 
 .DESCRIPTION
-    Reads basic OS, uptime, local disk, and selected service information.
-    Network configuration is excluded by default. Use -IncludeNetworkDetails
-    only when required and authorized because IP and DNS details can be sensitive.
+    Collects operating-system, local-disk, selected-service, and optional network
+    information. Network collection is excluded by default.
 
-    This script does not change system state, stop/start services, reset accounts,
+    Disk findings use configurable local triage thresholds. They are indicators
+    for investigation, not universal policy or proof of a fault. Service state is
+    reported without assuming that every stopped service is unhealthy.
+
+    The script does not change system state, start/stop services, reset accounts,
     modify network settings, install software, or make remote connections.
+    Supplying -JsonPath writes a report file to the specified local path.
 
-    Validation status: initial local run completed in Windows PowerShell 5.1. Disk and selected-service collection returned the documented results. The OS section was not included in the shared output excerpt; network collection was skipped. Further validation is still required for those sections. See `../windows/001-local-endpoint-triage.md`.
+.PARAMETER IncludeNetworkDetails
+    Opts in to collecting interface addresses, gateways, and DNS servers.
+    Review and redact this information before sharing a report.
+
+.PARAMETER DiskWarningThresholdPercent
+    Report a warning when a fixed local disk has this percentage of free space
+    or less. Default: 15.
+
+.PARAMETER DiskCriticalThresholdPercent
+    Report a critical finding when a fixed local disk has this percentage of
+    free space or less. Default: 5. Must be lower than the warning threshold.
+
+.PARAMETER JsonPath
+    Optional path for a JSON report. Existing files are not overwritten.
+
+.EXAMPLE
+    .\Get-EndpointTriage.ps1
+
+.EXAMPLE
+    .\Get-EndpointTriage.ps1 -DiskWarningThresholdPercent 20 -DiskCriticalThresholdPercent 8
+
+.EXAMPLE
+    .\Get-EndpointTriage.ps1 -IncludeNetworkDetails -JsonPath .\endpoint-triage.json
+
+.NOTES
+    Script version: 1.1.0
+    Validation status: requires execution and review in Windows PowerShell 5.1.
 #>
 
 [CmdletBinding()]
 param(
-    [switch]$IncludeNetworkDetails
+    [switch]$IncludeNetworkDetails,
+
+    [ValidateRange(1, 100)]
+    [int]$DiskWarningThresholdPercent = 15,
+
+    [ValidateRange(1, 100)]
+    [int]$DiskCriticalThresholdPercent = 5,
+
+    [string]$JsonPath
 )
+
+if ($DiskCriticalThresholdPercent -ge $DiskWarningThresholdPercent) {
+    throw 'DiskCriticalThresholdPercent must be lower than DiskWarningThresholdPercent.'
+}
 
 $ErrorActionPreference = 'Stop'
 
-function Get-CheckResult {
+function Invoke-TriageCheck {
     param(
         [Parameter(Mandatory = $true)]
         [string]$Name,
 
         [Parameter(Mandatory = $true)]
-        [scriptblock]$Action
+        [scriptblock]$Action,
+
+        [ValidateSet('WARNING')]
+        [string]$EmptyStatus = 'WARNING'
     )
 
     try {
+        $data = @(& $Action)
+
+        if ($data.Count -eq 0) {
+            return [pscustomobject]@{
+                Name   = $Name
+                Status = $EmptyStatus
+                Data   = @()
+                Error  = 'The command completed but returned no data.'
+            }
+        }
+
+        $payload = if ($data.Count -eq 1) { $data[0] } else { $data }
+
         [pscustomobject]@{
             Name   = $Name
             Status = 'OK'
-            Data   = (& $Action)
+            Data   = $payload
             Error  = $null
         }
     }
@@ -48,55 +106,76 @@ function Get-CheckResult {
     }
 }
 
-$osResult = Get-CheckResult -Name 'OperatingSystem' -Action {
-    $os = Get-CimInstance -ClassName Win32_OperatingSystem
+$osResult = Invoke-TriageCheck -Name 'OperatingSystem' -Action {
+    $os = Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop | Select-Object -First 1
+
+    if ($null -eq $os) {
+        throw 'Win32_OperatingSystem returned no data.'
+    }
+
+    if ($null -eq $os.LastBootUpTime) {
+        throw 'Win32_OperatingSystem did not return LastBootUpTime.'
+    }
+
     $uptime = New-TimeSpan -Start $os.LastBootUpTime -End (Get-Date)
 
     [pscustomobject]@{
-        Caption       = $os.Caption
-        Version       = $os.Version
-        BuildNumber   = $os.BuildNumber
-        LastBoot      = $os.LastBootUpTime
-        UptimeHours   = [math]::Round($uptime.TotalHours, 1)
-        Architecture  = $os.OSArchitecture
+        Caption      = $os.Caption
+        Version      = $os.Version
+        BuildNumber  = $os.BuildNumber
+        LastBoot     = $os.LastBootUpTime
+        UptimeHours  = [math]::Round($uptime.TotalHours, 1)
+        Architecture = $os.OSArchitecture
     }
 }
 
-$diskResult = Get-CheckResult -Name 'LocalDisks' -Action {
-    Get-CimInstance -ClassName Win32_LogicalDisk -Filter 'DriveType = 3' |
+$diskResult = Invoke-TriageCheck -Name 'LocalDisks' -Action {
+    Get-CimInstance -ClassName Win32_LogicalDisk -Filter 'DriveType = 3' -ErrorAction Stop |
         ForEach-Object {
-            $freePercent = if ($_.Size -gt 0) {
-                [math]::Round(($_.FreeSpace / $_.Size) * 100, 1)
+            $sizeBytes = $_.Size
+            $freeBytes = $_.FreeSpace
+
+            $freePercent = if (
+                $null -ne $sizeBytes -and
+                [double]$sizeBytes -gt 0 -and
+                $null -ne $freeBytes
+            ) {
+                [math]::Round(([double]$freeBytes / [double]$sizeBytes) * 100, 1)
             }
             else {
                 $null
             }
 
             [pscustomobject]@{
-                Drive          = $_.DeviceID
-                FileSystem     = $_.FileSystem
-                SizeGB         = if ($_.Size) {
-                    [math]::Round($_.Size / 1GB, 2)
-                } else { $null }
-                FreeGB         = if ($_.FreeSpace) {
-                    [math]::Round($_.FreeSpace / 1GB, 2)
-                } else { $null }
-                FreePercent    = $freePercent
+                Drive       = $_.DeviceID
+                FileSystem  = $_.FileSystem
+                SizeGB      = if ($null -ne $sizeBytes) {
+                    [math]::Round(([double]$sizeBytes / 1GB), 2)
+                } else {
+                    $null
+                }
+                FreeGB      = if ($null -ne $freeBytes) {
+                    [math]::Round(([double]$freeBytes / 1GB), 2)
+                } else {
+                    $null
+                }
+                FreePercent = $freePercent
             }
         }
 }
 
-$serviceResult = Get-CheckResult -Name 'SelectedServices' -Action {
+$serviceResult = Invoke-TriageCheck -Name 'SelectedServices' -Action {
     $serviceNames = @('Spooler', 'BITS', 'wuauserv')
 
     foreach ($serviceName in $serviceNames) {
-        $service = Get-CimInstance -ClassName Win32_Service -Filter "Name='$serviceName'"
+        $filter = "Name='$serviceName'"
+        $service = Get-CimInstance -ClassName Win32_Service -Filter $filter -ErrorAction Stop | Select-Object -First 1
 
         if ($null -eq $service) {
             [pscustomobject]@{
                 ServiceName = $serviceName
                 Found       = $false
-                Status      = 'Not found'
+                State       = 'Not found'
                 StartType   = $null
             }
         }
@@ -104,16 +183,21 @@ $serviceResult = Get-CheckResult -Name 'SelectedServices' -Action {
             [pscustomobject]@{
                 ServiceName = $service.Name
                 Found       = $true
-                Status      = [string]$service.State
+                State       = [string]$service.State
                 StartType   = [string]$service.StartMode
             }
         }
     }
 }
 
-$networkResult = if ($IncludeNetworkDetails) {
-    Get-CheckResult -Name 'NetworkConfiguration' -Action {
-        Get-NetIPConfiguration |
+if ($IncludeNetworkDetails) {
+    $networkResult = Invoke-TriageCheck -Name 'NetworkConfiguration' -Action {
+        $networkCommand = Get-Command -Name Get-NetIPConfiguration -ErrorAction Stop
+        if ($null -eq $networkCommand) {
+            throw 'Get-NetIPConfiguration is unavailable on this system.'
+        }
+
+        Get-NetIPConfiguration -ErrorAction Stop |
             Where-Object { $_.IPv4Address -or $_.IPv6Address } |
             ForEach-Object {
                 [pscustomobject]@{
@@ -126,41 +210,115 @@ $networkResult = if ($IncludeNetworkDetails) {
     }
 }
 else {
-    [pscustomobject]@{
+    $networkResult = [pscustomobject]@{
         Name   = 'NetworkConfiguration'
         Status = 'SKIPPED'
-        Data   = 'Not collected. Re-run with -IncludeNetworkDetails only when authorized.'
+        Data   = 'Not collected. Use -IncludeNetworkDetails only when authorized.'
         Error  = $null
     }
 }
 
+$findings = New-Object 'System.Collections.Generic.List[object]'
+
+foreach ($check in @($osResult, $diskResult, $serviceResult, $networkResult)) {
+    if ($check.Status -eq 'ERROR') {
+        $findings.Add([pscustomobject]@{
+            Severity = 'ERROR'
+            Area     = $check.Name
+            Code     = 'COLLECTION_FAILED'
+            Message  = "The $($check.Name) collection did not complete."
+            Evidence = $check.Error
+            NextStep = 'Check the error, permissions, and command availability; then retry the affected collection.'
+        })
+    }
+    elseif ($check.Status -eq 'WARNING') {
+        $findings.Add([pscustomobject]@{
+            Severity = 'WARNING'
+            Area     = $check.Name
+            Code     = 'NO_DATA_RETURNED'
+            Message  = "The $($check.Name) command returned no data."
+            Evidence = $check.Error
+            NextStep = 'Confirm that the relevant device or subsystem is present and that the query is supported.'
+        })
+    }
+}
+
+foreach ($disk in @($diskResult.Data)) {
+    if ($null -eq $disk -or $null -eq $disk.FreePercent) {
+        continue
+    }
+
+    if ([double]$disk.FreePercent -le $DiskCriticalThresholdPercent) {
+        $findings.Add([pscustomobject]@{
+            Severity = 'CRITICAL'
+            Area     = 'LocalDisks'
+            Code     = 'LOW_DISK_SPACE'
+            Message  = "Drive $($disk.Drive) is at or below the critical free-space threshold."
+            Evidence = "$($disk.FreePercent)% free; threshold: $DiskCriticalThresholdPercent%."
+            NextStep = 'Check disk usage and approved retention/cleanup options before making changes.'
+        })
+    }
+    elseif ([double]$disk.FreePercent -le $DiskWarningThresholdPercent) {
+        $findings.Add([pscustomobject]@{
+            Severity = 'WARNING'
+            Area     = 'LocalDisks'
+            Code     = 'LOW_DISK_SPACE'
+            Message  = "Drive $($disk.Drive) is at or below the warning free-space threshold."
+            Evidence = "$($disk.FreePercent)% free; threshold: $DiskWarningThresholdPercent%."
+            NextStep = 'Review disk usage and monitor capacity; follow local storage policy.'
+        })
+    }
+}
+
+$overallStatus = 'OK'
+$severityOrder = @('ERROR', 'CRITICAL', 'WARNING')
+foreach ($severity in $severityOrder) {
+    if (@($findings | Where-Object { $_.Severity -eq $severity }).Count -gt 0) {
+        $overallStatus = $severity
+        break
+    }
+}
+
 $report = [pscustomobject]@{
-    GeneratedAt = Get-Date
-    ComputerName = $env:COMPUTERNAME
-    ReadOnly = $true
-    OperatingSystem = $osResult
-    LocalDisks = $diskResult
-    SelectedServices = $serviceResult
+    ScriptName        = 'Get-EndpointTriage'
+    ScriptVersion     = '1.1.0'
+    SchemaVersion     = '1.0'
+    GeneratedAt       = (Get-Date).ToString('o')
+    ComputerName      = $env:COMPUTERNAME
+    PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+    ReadOnly          = $true
+    DiskThresholds    = [pscustomobject]@{
+        WarningPercent  = $DiskWarningThresholdPercent
+        CriticalPercent = $DiskCriticalThresholdPercent
+    }
+    Summary           = [pscustomobject]@{
+        OverallStatus = $overallStatus
+        FindingCount  = $findings.Count
+        Note          = 'This is a triage snapshot, not a complete endpoint health or security assessment.'
+    }
+    Findings          = @($findings.ToArray())
+    OperatingSystem   = $osResult
+    LocalDisks        = $diskResult
+    SelectedServices  = $serviceResult
     NetworkConfiguration = $networkResult
+    JsonExportPath    = $null
+}
+
+if (-not [string]::IsNullOrWhiteSpace($JsonPath)) {
+    $resolvedJsonPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($JsonPath)
+    $parentDirectory = Split-Path -Path $resolvedJsonPath -Parent
+
+    if (-not (Test-Path -LiteralPath $parentDirectory -PathType Container)) {
+        throw "The JSON report directory does not exist: $parentDirectory"
+    }
+
+    if (Test-Path -LiteralPath $resolvedJsonPath) {
+        throw "The JSON report already exists; refusing to overwrite it: $resolvedJsonPath"
+    }
+
+    $report.JsonExportPath = $resolvedJsonPath
+    $json = $report | ConvertTo-Json -Depth 8
+    Set-Content -LiteralPath $resolvedJsonPath -Value $json -Encoding UTF8 -ErrorAction Stop
 }
 
 Write-Output $report
-
-<#
-EXAMPLE
-
-    .\Get-EndpointTriage.ps1
-
-    .\Get-EndpointTriage.ps1 -IncludeNetworkDetails
-
-Review the output before sharing it. Computer names, drive information,
-IP addresses, gateways, and DNS servers may identify an organization or device.
-Do not commit unredacted output to a public repository.
-
-Further validation (not yet completed):
-1. Independently compare the OS section with Windows system information.
-2. Test the optional -IncludeNetworkDetails mode only in an authorized environment.
-3. Add basic checks for missing CIM results and command errors.
-4. Record PowerShell version and any errors.
-5. Publish only sanitized output.
-#>
