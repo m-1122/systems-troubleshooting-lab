@@ -69,8 +69,7 @@ function Invoke-TriageCheck {
         [string]$Name,
 
         [Parameter(Mandatory = $true)]
-        [scriptblock]$Action,
-
+        [scriptblock]$Action
     )
 
     try {
@@ -79,7 +78,7 @@ function Invoke-TriageCheck {
         if ($data.Count -eq 0) {
             return [pscustomobject]@{
                 Name   = $Name
-                Status = $EmptyStatus
+                Status = 'WARNING'
                 Data   = @()
                 Error  = 'The command completed but returned no data.'
             }
