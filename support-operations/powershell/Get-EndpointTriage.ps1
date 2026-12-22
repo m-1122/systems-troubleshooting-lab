@@ -241,7 +241,19 @@ foreach ($check in @($osResult, $diskResult, $serviceResult, $networkResult)) {
 }
 
 foreach ($disk in @($diskResult.Data)) {
-    if ($null -eq $disk -or $null -eq $disk.FreePercent) {
+    if ($null -eq $disk) {
+        continue
+    }
+
+    if ($null -eq $disk.FreePercent) {
+        $findings.Add([pscustomobject]@{
+            Severity = 'WARNING'
+            Area     = 'LocalDisks'
+            Code     = 'INCOMPLETE_DISK_METRICS'
+            Message  = "Drive $($disk.Drive) did not return enough capacity data for a free-space calculation."
+            Evidence = 'Size or FreeSpace was missing, or the reported size was zero.'
+            NextStep = 'Check the volume state and confirm that Windows can query its capacity.'
+        })
         continue
     }
 
