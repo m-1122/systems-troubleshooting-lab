@@ -36,10 +36,15 @@ The earlier run used Windows PowerShell 5.1. The first launch was blocked by the
 
 ### Run the Pester tests
 
-The test suite requires Pester 5 or later. From the repository root in Windows PowerShell 5.1, run:
+The test suite targets Pester 6 or later and runs on Windows PowerShell 5.1. Windows includes an older Pester 3.4.0; install the current version side by side from an elevated or current-user PowerShell session:
 
-    Install-Module Pester -Scope CurrentUser -MinimumVersion 5.0.0
-    Invoke-Pester .\support-operations\powershell\tests\Get-EndpointTriage.Tests.ps1 -Output Detailed
+    Install-Module -Name Pester -Scope CurrentUser -Force -SkipPublisherCheck
+
+Open a new PowerShell session (or unload any already imported Pester module), then verify the loaded version and run the tests from the repository root:
+
+    Import-Module Pester -MinimumVersion 6.0.0 -Force
+    Get-Module Pester | Select-Object Name, Version, Path
+    Invoke-Pester -Path .\support-operations\powershell\tests\Get-EndpointTriage.Tests.ps1 -Output Detailed
 
 The tests use mocked CIM responses; they do not depend on the machine's actual disk capacity or service states. They do not execute the optional network collection.
 
