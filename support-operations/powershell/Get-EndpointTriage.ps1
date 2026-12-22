@@ -71,8 +71,6 @@ function Invoke-TriageCheck {
         [Parameter(Mandatory = $true)]
         [scriptblock]$Action,
 
-        [ValidateSet('WARNING')]
-        [string]$EmptyStatus = 'WARNING'
     )
 
     try {
