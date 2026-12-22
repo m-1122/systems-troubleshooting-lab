@@ -1,14 +1,16 @@
 #requires -Version 5.1
 #requires -Modules @{ ModuleName = 'Pester'; ModuleVersion = '6.0.0' }
 
+BeforeAll {
+    $script:EndpointTriageScriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
+
+    if (-not (Test-Path -LiteralPath $script:EndpointTriageScriptPath -PathType Leaf)) {
+        throw "The endpoint triage script was not found at: $script:EndpointTriageScriptPath"
+    }
+}
+
 Describe 'Get-EndpointTriage.ps1' {
     BeforeEach {
-        $scriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
-
-        if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
-            throw "The endpoint triage script was not found at: $scriptPath"
-        }
-
         Mock Get-CimInstance {
             switch ($ClassName) {
                 'Win32_OperatingSystem' {
@@ -44,7 +46,7 @@ Describe 'Get-EndpointTriage.ps1' {
     }
 
     It 'returns a structured report and keeps network collection disabled by default' {
-        $report = & $scriptPath
+        $report = & $script:EndpointTriageScriptPath
 
         $report.ScriptVersion | Should -Be '1.1.0'
         $report.ReadOnly | Should -BeTrue
@@ -55,7 +57,7 @@ Describe 'Get-EndpointTriage.ps1' {
     }
 
     It 'preserves zero free space and raises a critical disk finding' {
-        $report = & $scriptPath
+        $report = & $script:EndpointTriageScriptPath
 
         $report.LocalDisks.Data.FreeGB | Should -Be 0
         $report.LocalDisks.Data.FreePercent | Should -Be 0
@@ -73,7 +75,7 @@ Describe 'Get-EndpointTriage.ps1' {
             }
         } -ParameterFilter { $ClassName -eq 'Win32_LogicalDisk' }
 
-        $report = & $scriptPath
+        $report = & $script:EndpointTriageScriptPath
 
         $report.LocalDisks.Data.FreePercent | Should -Be 15
         $report.Summary.OverallStatus | Should -Be 'WARNING'
@@ -83,7 +85,7 @@ Describe 'Get-EndpointTriage.ps1' {
     It 'reports an OS collection failure instead of returning an OK result with missing data' {
         Mock Get-CimInstance { } -ParameterFilter { $ClassName -eq 'Win32_OperatingSystem' }
 
-        $report = & $scriptPath
+        $report = & $script:EndpointTriageScriptPath
 
         $report.OperatingSystem.Status | Should -Be 'ERROR'
         $report.Summary.OverallStatus | Should -Be 'ERROR'
@@ -92,14 +94,14 @@ Describe 'Get-EndpointTriage.ps1' {
 
     It 'rejects thresholds where critical is not lower than warning' {
         {
-            & $scriptPath -DiskWarningThresholdPercent 5 -DiskCriticalThresholdPercent 5
+            & $script:EndpointTriageScriptPath -DiskWarningThresholdPercent 5 -DiskCriticalThresholdPercent 5
         } | Should -Throw '*must be lower*'
     }
 
     It 'writes valid JSON to a new path and refuses to overwrite an existing report' {
         $jsonPath = Join-Path $TestDrive 'endpoint-triage.json'
 
-        $report = & $scriptPath -JsonPath $jsonPath
+        $report = & $script:EndpointTriageScriptPath -JsonPath $jsonPath
 
         Test-Path -LiteralPath $jsonPath | Should -BeTrue
         $jsonReport = Get-Content -LiteralPath $jsonPath -Raw | ConvertFrom-Json
@@ -108,7 +110,7 @@ Describe 'Get-EndpointTriage.ps1' {
         $report.JsonExportPath | Should -Be $jsonPath
 
         {
-            & $scriptPath -JsonPath $jsonPath
+            & $script:EndpointTriageScriptPath -JsonPath $jsonPath
         } | Should -Throw '*refusing to overwrite*'
     }
 }
