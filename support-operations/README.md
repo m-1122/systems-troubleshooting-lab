@@ -2,43 +2,77 @@
 
 A vendor-neutral toolkit for demonstrating the operational discipline expected in IT Support and Service Desk roles.
 
-This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It provides reusable templates and a read-only Windows triage script exercised in a personal Windows environment.
+This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It provides reusable templates, a read-only Windows endpoint collection script, and test coverage for the script's report contract.
 
 ## Contents
 
-- [ITSM ticket template](ITSM-TICKET-TEMPLATE.md): intake, impact, urgency, user communication, troubleshooting, verification, escalation, and closure.
-- [Priority and escalation matrix](PRIORITY-AND-ESCALATION.md): a sample decision aid for training; an employer's own policy and SLA always take precedence.
-- [PowerShell endpoint triage script](powershell/Get-EndpointTriage.ps1): read-only collection of basic Windows endpoint information.
-- [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md): initial observed PowerShell 5.1 run with sanitized disk and selected-service findings.
-- [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md): recurring `VBoxNetLwf` event ID 12 evidence, current driver and adapter state, and investigation limits.
-- [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md): startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation; root cause remains unknown.
+- ITSM ticket template (ITSM-TICKET-TEMPLATE.md): intake, impact, urgency, user communication, troubleshooting, verification, escalation, and closure.
+- Priority and escalation matrix (PRIORITY-AND-ESCALATION.md): a sample decision aid for training; an employer's own policy and SLA always take precedence.
+- PowerShell endpoint triage script (powershell/Get-EndpointTriage.ps1): read-only collection, configurable disk thresholds, structured findings, and optional JSON export.
+- Pester tests (powershell/tests/Get-EndpointTriage.Tests.ps1): tests for report structure, zero-byte free-space handling, collection failures, parameter validation, and JSON export safety.
+- 001 — Local Windows endpoint triage (windows/001-local-endpoint-triage.md): initial observed PowerShell 5.1 run with sanitized disk and selected-service findings.
+- 002 — VirtualBox network driver event investigation (windows/002-virtualbox-network-driver-event-investigation.md): recurring VBoxNetLwf event ID 12 evidence, current driver and adapter state, and investigation limits.
+- 003 — Unexpected Windows shutdown investigation (windows/003-unexpected-shutdown-investigation.md): startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation; root cause remains unknown.
 
-## Script validation status
+## Endpoint triage script: version 1.1.0
 
-The PowerShell endpoint triage script has had an initial local run in the author's Windows environment using Windows PowerShell 5.1. The supplied output confirms successful collection of the C: volume and selected service state. Network collection remained skipped, and the OS section was not included in the shared output excerpt. The script is therefore partially validated, not fully validated. The first launch was blocked by the local execution policy; a process-scoped bypass was then used for the current session only. No machine-wide or user-wide execution-policy change is recorded.
+Version 1.1.0 improves the reliability and usefulness of the report:
 
-The initial run confirmed:
-- C: NTFS, 474.72 GB total, 74.61 GB free (15.7%).
-- Print Spooler: Running / Automatic.
-- BITS: Running / Automatic.
-- Windows Update (`wuauserv`): Stopped / Manual.
+- Missing or empty command results are reported as WARNING or ERROR instead of silently appearing as successful collection.
+- Zero bytes of free disk space remain a numeric zero, not a null value.
+- Disk free-space findings use configurable warning and critical thresholds (defaults: 15% and 5%).
+- The report includes script/schema versions, collection time, PowerShell version, summary status, findings, evidence, and suggested next checks.
+- Network details remain opt-in with -IncludeNetworkDetails.
+- Optional JSON export uses an explicit path and refuses to overwrite an existing file.
+- Selected service state is reported as evidence only. A stopped service is not automatically classified as a fault.
 
-A stopped service configured for manual start is not, on its own, evidence of a fault. See [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md) for the recorded evidence and limitations. The operating-system section was not included in the output excerpt supplied for documentation, so no Windows edition or uptime values are claimed. Further validation of that section and the optional network mode remains open.
+The disk thresholds are generic triage defaults, not a universal corporate policy or an automatic diagnosis. An organization may define different limits. A low-space finding prompts investigation; it does not authorize cleanup or deletion.
+
+### Current validation status
+
+**Version 1.1.0 has not yet been executed on the author's Windows host.** The previous local run documented in 001 — Local Windows endpoint triage applies to an earlier revision of the script, not to version 1.1.0. It confirms the earlier collection of the C: volume and selected service state, but it does not validate the new findings, thresholds, or JSON export.
+
+The earlier run used Windows PowerShell 5.1. The first launch was blocked by the local execution policy; a process-scoped bypass was then used for that session only. No machine-wide or user-wide execution-policy change is recorded.
+
+### Run the Pester tests
+
+The test suite requires Pester 5 or later. From the repository root in Windows PowerShell 5.1, run:
+
+    Install-Module Pester -Scope CurrentUser -MinimumVersion 5.0.0
+    Invoke-Pester .\support-operations\powershell\tests\Get-EndpointTriage.Tests.ps1 -Output Detailed
+
+The tests use mocked CIM responses; they do not depend on the machine's actual disk capacity or service states. They do not execute the optional network collection.
+
+### Run a local triage
+
+Review the script before running it, then use an authorized local Windows endpoint:
+
+    $report = .\support-operations\powershell\Get-EndpointTriage.ps1
+    $report.Summary | Format-List
+    $report.Findings | Format-Table -AutoSize
+    $report.OperatingSystem | Format-List
+
+To request a JSON report, supply a new path. Existing files are intentionally not overwritten:
+
+    $jsonPath = Join-Path $env:TEMP ("endpoint-triage-" + [guid]::NewGuid().ToString("N") + ".json")
+    $report = .\support-operations\powershell\Get-EndpointTriage.ps1 -JsonPath $jsonPath
+
+Network data is not collected by default. Only use -IncludeNetworkDetails when the collection is authorized and there is a specific troubleshooting need.
 
 ## Network-driver investigation status
 
-A separate read-only investigation recorded 12 `VBoxNetLwf` event ID 12 errors at six paired timestamps over seven days. The driver was `Running` when queried, and its network filter binding was enabled on four adapters. The user reported that Radmin VPN is no longer used and OpenVPN is used occasionally for TryHackMe labs. These observations do not establish a root cause or a user-visible network outage. No adapter binding or driver was changed. See [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md).
+A separate read-only investigation recorded 12 VBoxNetLwf event ID 12 errors at six paired timestamps over seven days. The driver was Running when queried, and its network filter binding was enabled on four adapters. The user reported that Radmin VPN is no longer used and OpenVPN is used occasionally for TryHackMe labs. These observations do not establish a root cause or a user-visible network outage. No adapter binding or driver was changed. See 002 — VirtualBox network driver event investigation.
 
 ## Unexpected-shutdown investigation status
 
-A read-only review found two Kernel-Power event ID 41 records with corresponding EventLog event ID 6008 entries. The event data contained zero bugcheck codes, and the selected event-correlation windows returned no BugCheck 1001 or WHEA-Logger records. These results do not identify the root cause. The Windows Diagnostics-Performance event query returned no event ID 100 records; a separate log-metadata query failed with an access-denied response, so log availability was not established. No remediation was attempted. See [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md).
+A read-only review found two Kernel-Power event ID 41 records with corresponding EventLog event ID 6008 entries. The event data contained zero bugcheck codes, and the selected event-correlation windows returned no BugCheck 1001 or WHEA-Logger records. These results do not identify the root cause. The Windows Diagnostics-Performance event query returned no event ID 100 records; a separate log-metadata query failed with an access-denied response, so log availability was not established. No remediation was attempted. See 003 — Unexpected Windows shutdown investigation.
 
 ## How to use this toolkit in a portfolio
 
 1. Reproduce a problem in a personal Windows environment or an authorized lab.
 2. Open a ticket using the template.
 3. Record the impact, urgency, user-facing update, and diagnostic evidence.
-4. Run the PowerShell script only after reviewing it and only in your own environment or an authorized one.
+4. Review the script and run it only in your own environment or an authorized one.
 5. Explain the output and redact device or network identifiers before publishing.
 6. Verify any fix with an independent check.
 7. Mark every step honestly as observed, reproduced, simulated, proposed, or not tested.
@@ -47,5 +81,6 @@ A read-only review found two Kernel-Power event ID 41 records with corresponding
 
 - Never run scripts on employer devices or networks without authorization.
 - The script does not reset passwords, change services, modify network settings, install software, or make remote connections.
+- JSON export writes a report file to the explicitly supplied path; it does not change Windows configuration.
 - Do not upload unredacted diagnostic output; hostnames, volume details, IP addresses, gateways, DNS servers, and MAC addresses may be sensitive.
 - Follow the employer's actual priority model, escalation path, and SLA definitions.
