@@ -1,9 +1,11 @@
 #requires -Version 5.1
 #requires -Modules @{ ModuleName = 'Pester'; ModuleVersion = '6.0.0' }
 
-$scriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
-
 Describe 'Get-EndpointTriage.ps1' {
+    BeforeAll {
+        $scriptPath = Join-Path $PSScriptRoot '..\Get-EndpointTriage.ps1'
+    }
+
     BeforeEach {
         Mock Get-CimInstance {
             switch ($ClassName) {
