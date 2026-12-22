@@ -59,6 +59,23 @@ Describe 'Get-EndpointTriage.ps1' {
         @($report.Findings | Where-Object { $_.Code -eq 'LOW_DISK_SPACE' -and $_.Severity -eq 'CRITICAL' }).Count | Should -Be 1
     }
 
+    It 'raises a warning when free space reaches the configured warning threshold' {
+        Mock Get-CimInstance {
+            [pscustomobject]@{
+                DeviceID   = 'C:'
+                FileSystem = 'NTFS'
+                Size       = [int64](100GB)
+                FreeSpace  = [int64](15GB)
+            }
+        } -ParameterFilter { $ClassName -eq 'Win32_LogicalDisk' }
+
+        $report = & $scriptPath
+
+        $report.LocalDisks.Data.FreePercent | Should -Be 15
+        $report.Summary.OverallStatus | Should -Be 'WARNING'
+        @($report.Findings | Where-Object { $_.Code -eq 'LOW_DISK_SPACE' -and $_.Severity -eq 'WARNING' }).Count | Should -Be 1
+    }
+
     It 'reports an OS collection failure instead of returning an OK result with missing data' {
         Mock Get-CimInstance { } -ParameterFilter { $ClassName -eq 'Win32_OperatingSystem' }
 
