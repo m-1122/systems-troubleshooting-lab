@@ -77,3 +77,6 @@ This exercise did **not**:
 ## Result
 
 **Read-only collection of local disk and selected service information: successful.** The script returned the supplied C: volume and service results. Network details were skipped. No remediation was attempted or claimed.
+## Version 1.1.0 status
+
+This historical report documents an earlier revision of the script. It does not validate the later version 1.1.0 changes (structured findings, disk thresholds, and JSON export). Version 1.1.0 requires a new Windows PowerShell 5.1 execution and Pester test run before those features can be claimed as validated.
