@@ -73,7 +73,7 @@ function Invoke-TriageCheck {
     )
 
     try {
-        $data = @(& $Action)
+        $data = @($Action.Invoke())
 
         if ($data.Count -eq 0) {
             return [pscustomobject]@{
