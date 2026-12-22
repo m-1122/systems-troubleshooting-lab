@@ -30,7 +30,7 @@ The disk thresholds are generic triage defaults, not a universal corporate polic
 
 ### Current validation status
 
-**Version 1.1.0 has not yet been executed on the author's Windows host.** The previous local run documented in [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md) applies to an earlier revision of the script, not to version 1.1.0. It confirms the earlier collection of the C: volume and selected service state, but it does not validate the new findings, thresholds, or JSON export.
+**Version 1.1.0 has passed its Pester tests and completed a live base-mode run on the author's Windows host.** The Pester 6.3.0 suite ran under Windows PowerShell 5.1 with 6 passed, 0 failed, and 0 skipped. The live base-mode run successfully returned OS, disk, and selected-service data; the network section remained SKIPPED. The live summary was OK with zero findings. Details and evidence are recorded in [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md).
 
 The earlier run used Windows PowerShell 5.1. The first launch was blocked by the local execution policy; a process-scoped bypass was then used for that session only. No machine-wide or user-wide execution-policy change is recorded.
 
@@ -46,9 +46,9 @@ Open a new PowerShell session (or unload any already imported Pester module), th
     Get-Module Pester | Select-Object Name, Version, Path
     Invoke-Pester -Path .\support-operations\powershell\tests\Get-EndpointTriage.Tests.ps1 -Output Detailed
 
-The tests use mocked CIM responses; they do not depend on the machine's actual disk capacity or service states. They do not execute the optional network collection.
+The tests use mocked CIM responses; they do not depend on the machine's actual disk capacity or service states. They do not execute the optional network collection. A separate live base-mode run on Windows PowerShell 5.1 succeeded; optional live network collection and a separate live JSON-export check remain unverified.
 
-**Latest test evidence:** the suite was executed by the author in Windows PowerShell 5.1 with Pester 6.3.0. Result: 6 passed, 0 failed, 0 skipped. This validates the tested report logic with mocked CIM data; it does not replace a live run against the author's actual endpoint.
+**Latest test evidence:** the suite was executed by the author in Windows PowerShell 5.1 with Pester 6.3.0. Result: 6 passed, 0 failed, 0 skipped. A live version 1.1.0 base-mode run also returned OS, disk, and service data with OverallStatus OK, FindingCount 0, and network status SKIPPED. The optional network mode and a separate live JSON export remain unverified.
 
 ### Run a local triage
 
