@@ -8,30 +8,30 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 
 | Area | What you can review |
 |---|---|
-| Linux Operations Lab (linux-operations/README.md) | Linux troubleshooting evidence, three executed triage reports, and a read-only helper script |
-| IT Support tickets (tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
-| Security Analysis & Human Factors (security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
-| Helpdesk Operations Toolkit (support-operations/README.md) | ITSM templates, priority/escalation guidance, Windows endpoint triage, and Pester test coverage |
-| 2027 Employer Alignment Review (research/2027-employer-alignment-review.md) | Dated comparison with Polish IT Support and junior Linux/security job requirements |
+| [Linux Operations Lab](linux-operations/README.md) | Linux troubleshooting evidence, three executed triage reports, and a read-only helper script |
+| [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
+| [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
+| [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM templates, priority/escalation guidance, Windows endpoint triage, and Pester test coverage |
+| [2027 Employer Alignment Review](research/2027-employer-alignment-review.md) | Dated comparison with Polish IT Support and junior Linux/security job requirements |
 
 ## Selected practical work
 
 | Case | What it demonstrates | Evidence |
 |---|---|---|
-| 004 — Stopped Ubuntu web service (tickets/004-ubuntu-stopped-web-service.md) | Service state, systemd, logs, and functional verification | Reproduced in personal lab |
-| 007 — Web-service port conflict (tickets/007-ubuntu-web-service-port-conflict.md) | Listening ports, process identification, and service troubleshooting | Reproduced in personal lab |
-| 010 — Inode exhaustion (tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Distinguishing filesystem capacity from inode exhaustion | Reproduced in personal lab |
-| 011 — High CPU process (tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |
-| Linux Operations 001 — Base triage (linux-operations/001-read-only-ubuntu-triage.md) | Read-only OS, filesystem, inode, and process snapshot | Executed in Ubuntu 24.04.3 LTS |
-| Linux Operations 002 — systemd and endpoint check (linux-operations/002-testweb-systemd-status-check.md) | Diagnosed stopped service, verified HTTP recovery, and restored stopped state | HTTP 200 OK during test; inactive after cleanup |
-| Linux Operations 003 — Network triage (linux-operations/003-read-only-network-triage.md) | Interface state, routes, listening sockets, and service state | Optional network mode executed; private details sanitized |
-| Windows Operations 001 — Local endpoint triage (support-operations/windows/001-local-endpoint-triage.md) | Local disk capacity and selected Windows service-state collection | Earlier script revision executed with Windows PowerShell 5.1; network collection skipped |
-| Windows Operations 002 — VirtualBox network driver investigation (support-operations/windows/002-virtualbox-network-driver-event-investigation.md) | Repeated driver event analysis, network adapter bindings, and evidence-based limitations | 12 events across six paired timestamps; root cause not established |
-| Windows Operations 003 — Unexpected shutdown investigation (support-operations/windows/003-unexpected-shutdown-investigation.md) | Startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation | Two unexpected shutdown reports; root cause unknown |
-| 012 — Entra ID password reset (tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
-| 013 — Entra ID role and session revocation (tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
+| [004 — Stopped Ubuntu web service](tickets/004-ubuntu-stopped-web-service.md) | Service state, systemd, logs, and functional verification | Reproduced in personal lab |
+| [007 — Web-service port conflict](tickets/007-ubuntu-web-service-port-conflict.md) | Listening ports, process identification, and service troubleshooting | Reproduced in personal lab |
+| [010 — Inode exhaustion](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Distinguishing filesystem capacity from inode exhaustion | Reproduced in personal lab |
+| [011 — High CPU process](tickets/011-ubuntu-high-cpu-runaway-process.md) | Process diagnosis and controlled termination | Reproduced in personal lab |
+| [Linux Operations 001 — Base triage](linux-operations/001-read-only-ubuntu-triage.md) | Read-only OS, filesystem, inode, and process snapshot | Executed in Ubuntu 24.04.3 LTS |
+| [Linux Operations 002 — systemd and endpoint check](linux-operations/002-testweb-systemd-status-check.md) | Diagnosed stopped service, verified HTTP recovery, and restored stopped state | HTTP 200 OK during test; inactive after cleanup |
+| [Linux Operations 003 — Network triage](linux-operations/003-read-only-network-triage.md) | Interface state, routes, listening sockets, and service state | Optional network mode executed; private details sanitized |
+| [Windows Operations 001 — Local endpoint triage](support-operations/windows/001-local-endpoint-triage.md) | Local disk capacity and selected Windows service-state collection | Earlier script revision executed with Windows PowerShell 5.1; network collection skipped |
+| [Windows Operations 002 — VirtualBox network driver investigation](support-operations/windows/002-virtualbox-network-driver-event-investigation.md) | Repeated driver event analysis, network adapter bindings, and evidence-based limitations | 12 events across six paired timestamps; root cause not established |
+| [Windows Operations 003 — Unexpected shutdown investigation](support-operations/windows/003-unexpected-shutdown-investigation.md) | Startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation | Two unexpected shutdown reports; root cause unknown |
+| [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
+| [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
-Browse all 13 support tickets in tickets/.
+[Browse all 13 support tickets](tickets/)
 
 ## Competencies represented
 
@@ -49,8 +49,8 @@ Browse all 13 support tickets in tickets/.
 - Human-factors controls such as checklists, clear handoffs, and reducing cognitive load.
 
 ### Tools and validation status
-- Linux read-only triage script (linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional --service testweb mode executed twice; optional --include-network mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP 200 OK check after starting the test service, a final stop with inactive and failed endpoint connection, and sanitized network/socket collection. Read base-mode evidence in linux-operations/001-read-only-ubuntu-triage.md, service/endpoint evidence in linux-operations/002-testweb-systemd-status-check.md, and network evidence in linux-operations/003-read-only-network-triage.md.
-- Windows endpoint triage script (support-operations/powershell/Get-EndpointTriage.ps1): version 1.1.0 adds structured findings, configurable disk thresholds, and optional JSON export. It is awaiting fresh execution on Windows PowerShell 5.1; the earlier local run documents a previous script revision only. Read the evidence and limitations in support-operations/README.md.
+- [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional --service testweb mode executed twice; optional --include-network mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP 200 OK check after starting the test service, a final stop with inactive and failed endpoint connection, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
+- [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): version 1.1.0 adds structured findings, configurable disk thresholds, and optional JSON export. It is awaiting fresh execution on Windows PowerShell 5.1; the earlier local run documents a previous script revision only. [Read the evidence and limitations](support-operations/README.md#endpoint-triage-script-version-110).
 
 ### Not claimed as hands-on experience
 Docker, Ansible, MySQL administration, Nginx/HAProxy, enterprise monitoring, Intune, Microsoft Defender, ServiceNow, and SIEM platforms are learning targets unless a future case explicitly documents an authorized test.
@@ -77,10 +77,10 @@ A simulated case is not presented as a real incident. Lab exercises are labelled
 
 ## Repository structure
 
-- tickets/ — technical support incidents and troubleshooting exercises.
-- linux-operations/ — Linux operations index, case template, and read-only helper script.
-- support-operations/ — ITSM process templates, PowerShell helper and tests, and Windows triage evidence.
-- security-lab/ — defensive security, social engineering, identity security, and human factors.
-- research/ — dated employer and skills research for the Polish market.
+- [tickets/](tickets/) — technical support incidents and troubleshooting exercises.
+- [linux-operations/](linux-operations/) — Linux operations index, case template, and read-only helper script.
+- [support-operations/](support-operations/) — ITSM process templates, PowerShell helper and tests, and Windows triage evidence.
+- [security-lab/](security-lab/) — defensive security, social engineering, identity security, and human factors.
+- [research/](research/) — dated employer and skills research for the Polish market.
 
 All demonstrations are performed in personal or authorized lab environments. Sensitive identifiers, credentials, tokens, and private infrastructure details must not be published.
