@@ -2,7 +2,8 @@
 
 **Research snapshot:** 20 December 2026  
 **Planning horizon:** Q1–Q4 2027  
-**Primary target:** Junior Linux Administrator / Linux Operations Support and IT Support / Service Desk L1  
+**Primary target:** IT Support / Service Desk L1  
+**Secondary target:** Junior Linux Administrator / Linux Operations Support  
 **Differentiator:** Identity security, phishing triage, and human-centered support  
 **Longer-term direction:** Security Operations / SOC L1 after further hands-on log and SIEM practice
 
@@ -10,13 +11,7 @@
 
 ## 1. Executive conclusion
 
-The strongest portfolio position is not "generic helpdesk" and not "junior penetration tester". It is a practical support/operations profile with two entry routes:
-
-**Route A — Junior Linux Administrator / Linux Operations Support:** Linux troubleshooting, services, logs, permissions, networking, basic scripting, monitoring mindset, documentation, and willingness to learn under senior supervision.
-
-**Route B — IT Support / Service Desk L1:** Windows and Microsoft 365 support, identity requests, user communication, ticket lifecycle, documentation, and security-aware escalation.
-
-The current Linux lab is especially relevant to a junior Linux role that explicitly accepts personal or project experience. Security remains a differentiator: it should strengthen the support profile, not distract from evidence of core technical operations.
+The strongest near-term portfolio position is **IT Support / Service Desk L1**: Windows endpoint troubleshooting, Microsoft 365 and identity fundamentals, user communication, ticket lifecycle, PowerShell evidence collection, and safe escalation. Junior Linux Operations remains a credible secondary route because the repository contains reproducible Linux cases. Security remains a differentiator; it should strengthen the support profile, not pull the portfolio away from first-line support.
 
 ## 2. Market conditions entering 2027
 
@@ -113,28 +108,26 @@ These are stronger than course-completion claims because they are concrete artif
 
 ## 6. Highest-value gaps to close
 
-Prioritized for the Junior Linux Operations and Service Desk entry routes:
+Prioritized for the immediate IT Support / Service Desk L1 job search. The order is deliberately practical: complete one high-value Windows case, keep learning focused, and apply while the portfolio improves.
 
-### Priority 0 — before applying widely
-1. Validate the draft Linux triage helper and publish sanitized command output from the Ubuntu lab.
-2. Complete a backup-and-restore exercise with checksum and restore verification.
-3. Build a monitoring exercise for disk usage, service availability, and CPU, with documented alert thresholds.
-4. Build Windows 11 and Microsoft 365 user-support cases: profile, updates, disk, application sign-in, and safe escalation.
-5. Demonstrate Git basics through a documented branch, commit, pull request, review, and rollback workflow.
-6. Keep identity procedures strong: requester verification, least privilege, MFA recovery boundaries, audit evidence, and joiner/mover/leaver workflow.
+### Priority 0 — immediate L1 readiness
+1. Keep Windows Operations 004 evidence sanitized and evidence-based. The personal-lab investigation and limited local collector validation are documented; the root cause remains unconfirmed.
+2. Practise Windows client support fundamentals: sign-in, user profiles, updates, disk capacity, applications, services, Event Viewer, and PowerShell read-only diagnostics.
+3. Refresh Microsoft Entra ID fundamentals: verify the requester, understand account state and MFA recovery boundaries, use least privilege, and record administrative actions in audit evidence.
+4. Work through selected free Microsoft Learn material for Windows, Microsoft 365, identity, and endpoint basics. Learn module achievements are not professional certifications.
+5. Apply for suitable L1 roles now and keep the CV honest: distinguish personal lab evidence, simulated exercises, current learning, and production experience.
 
-### Priority 1 — role-specific technical breadth
-1. Nginx in a local lab: virtual host, service status, logs, port binding, and one intentionally introduced configuration fault.
-2. Docker basics: run a local container, inspect logs, port mappings, and restart behavior.
-3. Ansible basics: automate a harmless configuration task in disposable VMs and document check mode.
-4. MySQL basics: create a disposable database, back it up, restore it elsewhere, and verify the result.
-5. Windows and Microsoft 365: Intune concepts, patch status, device ownership, and Defender-style first-line alert triage with synthetic or authorized evidence.
+### Priority 1 — role-specific breadth after the core case
+1. Microsoft 365 support workflow: Outlook/Teams sign-in, licenses, service health, and basic user-side checks in a safe lab or guided learning environment.
+2. Networking: TCP/IP, DNS, DHCP, Wi-Fi, VPN, and a repeatable connectivity decision tree.
+3. Endpoint management concepts: Intune enrollment, update compliance, device ownership, and Defender alert triage using synthetic evidence; do not claim hands-on enterprise experience without an authorized tenant.
+4. Continue Linux support practice because the existing repository already contains useful, reproducible cases.
+5. Keep the Git workflow clean: branches, commits, pull requests, review, and rollback.
 
-### Priority 2 — for a later SOC L1 move
-1. Read-only sign-in and endpoint log investigation.
-2. KQL fundamentals and a small Microsoft Sentinel or equivalent lab.
-3. Alert enrichment, false-positive reasoning, incident timelines, and detection feedback.
-4. A clear understanding of what L1 can do independently and what must be escalated.
+### Priority 2 — later specialization, not a prerequisite for L1
+1. Nginx, Docker, Ansible, and MySQL in disposable environments for Linux Operations vacancies.
+2. KQL fundamentals and a small Microsoft Sentinel or equivalent lab for a future SOC L1 direction.
+3. Deeper alert enrichment, incident timelines, and detection engineering only after the support foundation is established.
 
 ## 7. Human factors: the differentiator, applied responsibly
 
@@ -161,6 +154,8 @@ Sources:
 - [NIST NICE Framework — work roles, tasks, knowledge, and skills](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/occupations-jobs-and-work-roles)
 - [NIST NICE — Technical Support work role](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-work-role-videos)
 - [Microsoft Learn — Phishing investigation playbook](https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-phishing)
+- [Microsoft Learn — Training FAQ: achievements versus credentials](https://learn.microsoft.com/en-us/training/support/faq)
+- [Microsoft Learn — Event ID 4625](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625)
 - [MITRE ATT&CK — Phishing, T1566](https://attack.mitre.org/techniques/T1566/)
 
 NIST NICE provides a common language for describing work roles and the knowledge and skills needed to perform them. This portfolio uses it as a competency map, not as a claim of formal certification.
@@ -169,7 +164,7 @@ NIST NICE provides a common language for describing work roles and the knowledge
 
 Recommended headline:
 
-**Junior IT Support / Linux Operations | Linux & Windows Troubleshooting | System Services and Logs | Entra ID | Security-Aware User Support**
+**Junior IT Support / Service Desk L1 | Windows & Linux Troubleshooting | PowerShell | Entra ID | Security-Aware User Support**
 
 Use this only as a portfolio direction, not as a claim of mastery in every listed technology. In a CV, separate:
 - **Demonstrated in own lab:** link to completed, reproducible tickets.

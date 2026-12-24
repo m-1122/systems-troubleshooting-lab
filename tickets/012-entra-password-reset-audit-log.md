@@ -4,13 +4,13 @@
 
 ## Scenario
 
-In a Microsoft Entra ID test tenant I simulated a typical helpdesk request: "a user needs a new password". The test user Miszel (type Member, created 15.12.2026 22:13) had one group membership, no assigned roles and no licenses. I reset the password in the Entra admin center and checked the result in the audit log.
+In a Microsoft Entra ID test tenant I simulated a typical helpdesk request: "a user needs a new password". The test user LabUser01 (type Member, created 15.12.2026 22:13) had one group membership, no assigned roles and no licenses. I reset the password in the Entra admin center and checked the result in the audit log.
 
 The test used a lab account in my own tenant. No real user was affected.
 
 ## Symptom and diagnosis
 
-- Entra admin center > Users > Miszel > Overview: the account exists, type Member, 1 group membership, 0 roles, 0 licenses.
+- Entra admin center > Users > LabUser01 > Overview: the account exists, type Member, 1 group membership, 0 roles, 0 licenses.
 - Nothing suggested a deleted or disabled object, so a password reset was the right first action.
 - Before the reset, the audit log already showed the account history: Add member to group (15.12.2026, 22:21:07) and a self-service Change password by the user (22:23:28).
 
@@ -20,9 +20,9 @@ Scenario-based, not a real fault: the user needs a new password (forgotten or ex
 
 ## Fix and verification
 
-1. Users > Miszel > Reset password > confirm.
+1. Users > LabUser01 > Reset password > confirm.
 2. The panel showed "Password was reset" and a temporary password. In production it is given to the user through a verified channel. The password is not stored in this ticket.
-3. Verification in Users > Miszel > Audit logs (filter: last 7 days). Five entries appeared at 16.12.2026, 00:44:25, all with status Success:
+3. Verification in Users > LabUser01 > Audit logs (filter: last 7 days). Five entries appeared at 16.12.2026, 00:44:25, all with status Success:
    - Reset user password
    - Update PasswordProfile (2 entries)
    - Update user
