@@ -1,7 +1,7 @@
 # 013: Entra ID least-privilege helpdesk role and session revocation
 
 **Status:** Test-tenant exercise — role assignment and session-revocation audit events recorded; functional sign-in/session outcome not independently verified
-**Environment:** Microsoft Entra ID test tenant (own lab), cloud-only test user `Miszel`
+**Environment:** Microsoft Entra ID test tenant (own lab), cloud-only test user `LabUser01`
 **Date:** 16.12.2026
 **Level:** L1/L2 helpdesk task
 
@@ -16,15 +16,15 @@ No real user was affected.
 
 ## Starting point
 
-- The role assignment list for Helpdesk Administrator did not contain Miszel.
+- The role assignment list for Helpdesk Administrator did not contain LabUser01.
 - Two roles in Roles and administrators have similar names. I picked the one whose description says it can reset passwords for non-administrators and which is marked as privileged. The other one deals with support tickets and service health.
 
 ## Steps
 
 1. Entra admin center > Roles and administrators > Helpdesk Administrator > Assignments > Add assignments.
-2. Select user Miszel > confirm.
-3. Check Miszel's Assigned roles: Helpdesk Administrator, scope Directory, assignment path Direct.
-4. Users > Miszel > Revoke sessions > confirm (clicked twice).
+2. Select user LabUser01 > confirm.
+3. Check LabUser01's Assigned roles: Helpdesk Administrator, scope Directory, assignment path Direct.
+4. Users > LabUser01 > Revoke sessions > confirm (clicked twice).
 5. Monitoring & health > Audit logs > Refresh, then check the new entries.
 6. Cleanup: remove the role assignment after the test.
 
@@ -62,8 +62,8 @@ Review role assignments regularly, assign roles to groups where possible, remove
 
 ## Limitations
 
-- I did not test signing in as Miszel after revoking sessions.
-- I did not test whether Miszel can reset another user's password with the new role.
+- I did not test signing in as LabUser01 after revoking sessions.
+- I did not test whether LabUser01 can reset another user's password with the new role.
 - Sessions were revoked twice, so the log shows two sets of entries.
 - Cloud-only lab account. Synced (hybrid) accounts follow different rules for password and account fixes.
 
@@ -73,7 +73,7 @@ Review role assignments regularly, assign roles to groups where possible, remove
 
 ## Screenshots
 
-Role assigned to Miszel (state before the cleanup):
+Role assigned to LabUser01 (state before the cleanup):
 
 ![Role assignment: Helpdesk Administrator](images/013-role-assignment.png)
 
