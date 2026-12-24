@@ -28,6 +28,7 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 | [Windows Operations 001 — Local endpoint triage](support-operations/windows/001-local-endpoint-triage.md) | Version 1.1.0 endpoint report, disk thresholds, selected services, and evidence limitations | Pester 6.3.0: 6/6 passed; live Windows PowerShell 5.1 base-mode run successful; network skipped |
 | [Windows Operations 002 — VirtualBox network driver investigation](support-operations/windows/002-virtualbox-network-driver-event-investigation.md) | Repeated driver event analysis, network adapter bindings, and evidence-based limitations | 12 events across six paired timestamps; root cause not established |
 | [Windows Operations 003 — Unexpected shutdown investigation](support-operations/windows/003-unexpected-shutdown-investigation.md) | Startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation | Two unexpected shutdown reports; root cause unknown |
+| [Windows Operations 004 — Failed sign-in diagnosis](support-operations/windows/004-failed-logon-event-triage.md) | Windows Security Event ID 4625, PowerShell event collection, evidence-based L1 diagnosis, and escalation | Proposed lab exercise; script and workflow still require local validation |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
 
@@ -51,9 +52,14 @@ The central focus is practical troubleshooting: identify the symptom, collect ev
 ### Tools and validation status
 - [Linux read-only triage script](linux-operations/scripts/linux-triage.sh): base mode executed successfully; optional --service testweb mode executed twice; optional --include-network mode executed successfully. The lab included a stopped-service diagnosis, a successful local HTTP 200 OK check after starting the test service, a final stop with inactive and failed endpoint connection, and sanitized network/socket collection. [Read base-mode evidence](linux-operations/001-read-only-ubuntu-triage.md), [service/endpoint evidence](linux-operations/002-testweb-systemd-status-check.md), and [network evidence](linux-operations/003-read-only-network-triage.md).
 - [Windows endpoint triage script](support-operations/powershell/Get-EndpointTriage.ps1): version 1.1.0 passed six Pester tests and a live Windows PowerShell 5.1 base-mode run. Optional live network collection and a separate live JSON-export check remain unverified. [Read the evidence and limitations](support-operations/windows/001-local-endpoint-triage.md).
+- [Failed-logon triage script](support-operations/powershell/Get-FailedLogonTriage.ps1): proposed read-only collector for Security Event ID 4625. It has not yet been executed or validated; the matching [Windows Operations 004 case](support-operations/windows/004-failed-logon-event-triage.md) records the safe test plan and evidence requirements.
 
 ### Not claimed as hands-on experience
 Docker, Ansible, MySQL administration, Nginx/HAProxy, enterprise monitoring, Intune, Microsoft Defender, ServiceNow, and SIEM platforms are learning targets unless a future case explicitly documents an authorized test.
+
+## Learning and credentials
+
+Microsoft Learn self-paced modules are useful free training, but module completion does not award a formal Microsoft certification. Modules can add achievements to a Learn profile; learning paths may add trophies. A formal Microsoft credential requires its separate assessment or certification exam. See the [Microsoft Learn FAQ](https://learn.microsoft.com/en-us/training/support/faq) before presenting any achievement as a certification.
 
 ## How to read the evidence
 
@@ -68,12 +74,11 @@ A simulated case is not presented as a real incident. Lab exercises are labelled
 
 ## Current development priorities
 
-1. Execute the version 1.1.0 Pester suite and validate the script on Windows PowerShell 5.1: base collection, threshold behavior, JSON export, and optional network collection only when authorized.
-2. Add a backup-and-restore exercise with checksum verification.
-3. Build a local monitoring/service-health exercise.
-4. Practise Git, Nginx, Docker, and Ansible in disposable environments.
-5. Add Windows 11 and Microsoft 365 support scenarios.
-6. Continue phishing and identity-security analysis as a differentiator.
+1. Complete Windows Operations 004: inspect existing Security Event ID 4625 records, interpret the fields, and publish only sanitized evidence after local validation.
+2. Apply for IT Support L1 / Service Desk L1 roles now; do not wait for every learning item to be finished.
+3. Work through selected free Microsoft Learn material for Windows client support, Microsoft 365, Entra ID, and endpoint fundamentals. Treat Learn achievements as training evidence, not formal certification.
+4. Finish the remaining optional validation for endpoint triage script 1.1.0: live JSON export and network collection only when there is a specific authorized need.
+5. Add further portfolio work only when it maps to recurring requirements in target vacancies.
 
 ## Repository structure
 
