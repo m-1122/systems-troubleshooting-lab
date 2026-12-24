@@ -111,7 +111,7 @@ These are stronger than course-completion claims because they are concrete artif
 Prioritized for the immediate IT Support / Service Desk L1 job search. The order is deliberately practical: complete one high-value Windows case, keep learning focused, and apply while the portfolio improves.
 
 ### Priority 0 — immediate L1 readiness
-1. Complete Windows Operations 004: inspect existing Security Event ID 4625 records, interpret the fields, write a concise L1 ticket, and publish sanitized evidence only after the script and workflow have been validated locally.
+1. Keep Windows Operations 004 evidence sanitized and evidence-based. The personal-lab investigation and limited local collector validation are documented; the root cause remains unconfirmed.
 2. Practise Windows client support fundamentals: sign-in, user profiles, updates, disk capacity, applications, services, Event Viewer, and PowerShell read-only diagnostics.
 3. Refresh Microsoft Entra ID fundamentals: verify the requester, understand account state and MFA recovery boundaries, use least privilege, and record administrative actions in audit evidence.
 4. Work through selected free Microsoft Learn material for Windows, Microsoft 365, identity, and endpoint basics. Learn module achievements are not professional certifications.
