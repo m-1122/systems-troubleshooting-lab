@@ -26,7 +26,7 @@
 
 .NOTES
     Script version: 0.1.0
-    Status: proposed draft; not yet executed or validated in a Windows lab.
+    Status: locally tested in Windows PowerShell 5.1; limited functional validation completed (syntax, event retrieval, parameter validation, and no-match handling).
 #>
 
 [CmdletBinding()]
