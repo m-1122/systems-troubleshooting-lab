@@ -13,8 +13,8 @@ This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It 
 - [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md): initial observed PowerShell 5.1 run with sanitized disk and selected-service findings.
 - [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md): recurring VBoxNetLwf event ID 12 evidence, current driver and adapter state, and investigation limits.
 - [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md): startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation; root cause remains unknown.
-- [004 — Failed-logon Event ID 4625 triage](windows/004-failed-logon-event-triage.md): L1 investigation workflow, evidence fields, privacy rules, and escalation criteria; not yet executed.
-- [Failed-logon PowerShell collector](powershell/Get-FailedLogonTriage.ps1): read-only local query for recent Security Event ID 4625 records; proposed and not yet validated.
+- [004 — Failed-logon Event ID 4625 triage](windows/004-failed-logon-event-triage.md): observed personal-lab investigation, limited collector validation, evidence boundaries, privacy rules, and L1 escalation; root cause not confirmed.
+- [Failed-logon PowerShell collector](powershell/Get-FailedLogonTriage.ps1): read-only local query for recent Security Event ID 4625 records; limited local Windows PowerShell 5.1 validation completed (see Windows Operations 004).
 
 ## Endpoint triage script: version 1.1.0
 
@@ -70,7 +70,7 @@ Network data is not collected by default. Only use -IncludeNetworkDetails when t
 
 ## Failed-logon investigation: Event ID 4625
 
-The new Windows Operations 004 exercise focuses on a common L1 symptom: a user cannot sign in. The collector reads existing Security log records only; it does not enable auditing, change account settings, reset passwords, or make remote connections. It is a draft artifact and has **not** yet been executed or tested in the author's Windows environment.
+The new Windows Operations 004 case focuses on a common L1 symptom: a user cannot sign in. The collector reads existing Security log records only; it does not enable auditing, change account settings, reset passwords, or make remote connections. Limited local Windows PowerShell 5.1 validation is complete: syntax parsing passed, three existing records were returned in a 72-hour query, invalid zero values were rejected for both parameters, and the no-match path produced its expected verbose message. This is not a Pester suite, CI run, or production validation. The investigation's root cause remains unconfirmed.
 
 The presence of Event ID 4625 confirms a failed logon attempt was recorded on the computer that processed the attempt. It does not, by itself, prove malicious activity or identify the root cause. Interpret the status/substatus, logon type, timestamp, target account, workstation, and source address together. No matching records do not prove that no failures occurred: auditing may not be enabled, the event may be on another computer, or the selected time window may not include it.
 
