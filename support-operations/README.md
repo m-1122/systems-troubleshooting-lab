@@ -13,6 +13,8 @@ This is not a ServiceNow, Jira Service Management, or other ITSM deployment. It 
 - [001 — Local Windows endpoint triage](windows/001-local-endpoint-triage.md): initial observed PowerShell 5.1 run with sanitized disk and selected-service findings.
 - [002 — VirtualBox network driver event investigation](windows/002-virtualbox-network-driver-event-investigation.md): recurring VBoxNetLwf event ID 12 evidence, current driver and adapter state, and investigation limits.
 - [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md): startup/shutdown timeline, Kernel-Power 41 details, and bounded event correlation; root cause remains unknown.
+- [004 — Failed-logon Event ID 4625 triage](windows/004-failed-logon-event-triage.md): L1 investigation workflow, evidence fields, privacy rules, and escalation criteria; not yet executed.
+- [Failed-logon PowerShell collector](powershell/Get-FailedLogonTriage.ps1): read-only local query for recent Security Event ID 4625 records; proposed and not yet validated.
 
 ## Endpoint triage script: version 1.1.0
 
@@ -65,6 +67,16 @@ To request a JSON report, supply a new path. Existing files are intentionally no
     $report = .\support-operations\powershell\Get-EndpointTriage.ps1 -JsonPath $jsonPath
 
 Network data is not collected by default. Only use -IncludeNetworkDetails when the collection is authorized and there is a specific troubleshooting need.
+
+## Failed-logon investigation: Event ID 4625
+
+The new Windows Operations 004 exercise focuses on a common L1 symptom: a user cannot sign in. The collector reads existing Security log records only; it does not enable auditing, change account settings, reset passwords, or make remote connections. It is a draft artifact and has **not** yet been executed or tested in the author's Windows environment.
+
+The presence of Event ID 4625 confirms a failed logon attempt was recorded on the computer that processed the attempt. It does not, by itself, prove malicious activity or identify the root cause. Interpret the status/substatus, logon type, timestamp, target account, workstation, and source address together. No matching records do not prove that no failures occurred: auditing may not be enabled, the event may be on another computer, or the selected time window may not include it.
+
+References: [Microsoft Event ID 4625](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625), [Audit Logon policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon), and [PowerShell Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent).
+
+Before publishing evidence, replace usernames, domain names, hostnames, and IP addresses with synthetic values. Do not publish raw Security log exports.
 
 ## Network-driver investigation status
 
