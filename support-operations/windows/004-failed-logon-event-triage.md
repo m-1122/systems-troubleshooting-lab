@@ -127,12 +127,26 @@ Never ask for passwords, generate repeated bad-password attempts against a real 
 
 Security logs can contain usernames, domain names, hostnames, IP addresses, and operational metadata. Replace identifiers with synthetic values before publishing. Never publish raw event XML or unredacted exports.
 
+## Collector validation — local Windows lab
+
+**Status:** Limited functional validation completed in Windows PowerShell 5.1 on the author's personal Windows endpoint.
+
+| Check | Observed result |
+|---|---|
+| PowerShell parser | No syntax errors |
+| Read-only query, last 72 hours, maximum 10 records | Three Event ID 4625 records returned; Record IDs matched the three events documented above |
+| `HoursBack = 0` | Rejected by `ValidateRange(1, 720)` |
+| `MaxEvents = 0` | Rejected by `ValidateRange(1, 1000)` |
+| One-hour window with no matching events | No records returned; `-Verbose` displayed the expected no-match message |
+
+The script was launched in a separate PowerShell process with `-ExecutionPolicy Bypass`; no machine-wide or user-wide execution-policy setting was changed. The collector performs read-only event retrieval. These checks are a limited local functional validation, not a Pester suite, CI run, security audit, or production validation. The investigation's root cause remains unconfirmed.
+
 ## Validation checklist
 
 - [x] Local Security log was accessible in an elevated PowerShell session.
 - [x] Existing Event ID 4625 records were inspected.
 - [x] Nearby System log records were checked for temporal correlation.
 - [x] Evidence and hypotheses were separated; causation was not inferred from timing.
-- [ ] New Get-FailedLogonTriage.ps1 collector executed and validated in Windows PowerShell 5.1.
+- [x] New Get-FailedLogonTriage.ps1 collector executed with limited functional validation in Windows PowerShell 5.1.
 
-**Investigation status:** L1 evidence collection completed; root cause not confirmed. The new collector remains unvalidated and must not be described as tested. No Windows security configuration changes were performed during this investigation.
+**Investigation status:** L1 evidence collection and limited local collector validation completed; root cause not confirmed. The collector has not undergone Pester, CI, or production validation. No Windows security configuration changes were performed during this investigation.
