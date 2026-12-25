@@ -73,7 +73,7 @@ The collected evidence confirms two instances where Windows recorded an unexpect
 
 The records do **not** determine whether the original cause was a hang, crash, sudden loss of power, firmware/driver issue, or another condition. The 15 December standby-related field warrants further contextual review, but does not establish causation. No user recollection of a visible blue screen, freeze, or power interruption was included in the evidence supplied for this report.
 
-No remediation was attempted. No power, sleep, driver, firmware, or event-log settings were changed.
+No remediation was attempted during the initial event-log investigation. Preventive power-setting changes were performed during a later follow-up and are documented separately below. No driver, firmware, or event-log settings were changed.
 
 ## Battery and power-configuration follow-up (2026-12-21)
 
