@@ -1,8 +1,8 @@
-# IT Support & Linux Operations Lab
+# IT Support L1 & Windows Troubleshooting Lab
 
-A hands-on portfolio for **Junior IT Support, Service Desk L1, Linux Support, and Junior Linux Administrator** roles.
+A hands-on portfolio for **Junior IT Support, IT Support L1, Service Desk L1, and Helpdesk** roles.
 
-The central focus is practical troubleshooting: identify the symptom, collect evidence, test a hypothesis, apply an authorized fix, and verify the result. Security analysis and human factors provide an additional strength without replacing the technical support foundation.
+The central focus is practical Windows and endpoint troubleshooting, structured diagnostics, evidence collection, Microsoft identity fundamentals, and user support. Linux operations and security analysis provide additional technical breadth without replacing the main IT Support focus.
 
 ## Start here
 
