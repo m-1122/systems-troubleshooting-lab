@@ -84,7 +84,7 @@ A separate read-only investigation recorded 12 VBoxNetLwf event ID 12 errors at 
 
 ## Unexpected-shutdown investigation status
 
-A read-only review found two Kernel-Power event ID 41 records with corresponding EventLog event ID 6008 entries. The event data contained zero bugcheck codes, and the selected event-correlation windows returned no BugCheck 1001 or WHEA-Logger records. These results do not identify the root cause. The Windows Diagnostics-Performance event query returned no event ID 100 records; a separate log-metadata query failed with an access-denied response, so log availability was not established. No remediation was attempted. See [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md).
+A read-only review found two Kernel-Power event ID 41 records with corresponding EventLog event ID 6008 entries. The event data contained zero bugcheck codes, and the selected event-correlation windows returned no BugCheck 1001 or WHEA-Logger records. These results do not identify the root cause. The Windows Diagnostics-Performance event query returned no event ID 100 records; a separate log-metadata query failed with an access-denied response, so log availability was not established. The initial event-log review was read-only. A later follow-up documented preventive power-setting changes in the case report; these changes do not establish that the root cause of both shutdowns was resolved. See [003 — Unexpected Windows shutdown investigation](windows/003-unexpected-shutdown-investigation.md).
 
 ## How to use this toolkit in a portfolio
 
