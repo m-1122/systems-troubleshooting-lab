@@ -6,13 +6,15 @@ This is a standalone lab area, not an ITSM incident ticket. It documents practic
 
 ## What this lab demonstrates
 
-- Microsoft 365 tenant and test-user setup in a personal lab.
-- License assignment and account readiness checks.
-- Multi-factor authentication checks for the lab accounts.
+- Microsoft 365 tenant and test-user setup in a personal lab ([002 — tenant, account and MFA validation](002-tenant-account-and-mfa-validation.md)).
+- License assignment and account readiness checks, including a documented test-user password reset/change.
+- Microsoft Authenticator registration and test verification for the lab accounts (not tenant-wide MFA enforcement).
 - Outlook on the web access to the Exchange Online mailbox.
 - Bidirectional external email-flow validation: a message sent from the Microsoft 365 mailbox reached an external Gmail mailbox, and a reply returned to the Microsoft 365 mailbox.
 
-The Exchange Online mail-flow result is documented in [001 — Exchange Online bidirectional mail-flow validation](001-exchange-online-mail-flow-validation.md).
+The lab exercises are documented separately:
+- [001 — Exchange Online bidirectional mail-flow validation](001-exchange-online-bidirectional-mail-flow-validation.md)
+- [002 — Tenant, account and MFA validation](002-tenant-account-and-mfa-validation.md)
 
 ## Evidence status
 
