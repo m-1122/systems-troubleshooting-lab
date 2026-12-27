@@ -1,4 +1,4 @@
-# Helpdesk Operations Toolkit
+# IT Support Operations Toolkit
 
 A vendor-neutral toolkit for demonstrating the operational discipline expected in IT Support and Service Desk roles.
 
