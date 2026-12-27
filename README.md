@@ -9,6 +9,7 @@ The central focus is practical Windows and endpoint troubleshooting, structured 
 | Area | What you can review |
 |---|---|
 | [IT Support Operations Toolkit](support-operations/README.md) | ITSM templates, priority/escalation guidance, Windows endpoint triage, and Pester test coverage |
+| [Microsoft 365 Support Lab](microsoft-365-lab/README.md) | Standalone Microsoft 365 user-support exercises, including verified Exchange Online bidirectional mail flow |
 | [Windows Operations](support-operations/windows/) | Four documented Windows investigations covering endpoint health, network-driver events, unexpected shutdowns, and failed sign-ins |
 | [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
@@ -25,6 +26,7 @@ The central focus is practical Windows and endpoint troubleshooting, structured 
 | [Windows Operations 002 — VirtualBox network driver investigation](support-operations/windows/002-virtualbox-network-driver-event-investigation.md) | Repeated driver event analysis, network adapter bindings, and evidence-based limitations | 12 events across six paired timestamps; root cause not established |
 | [012 — Entra ID password reset](tickets/012-entra-password-reset-audit-log.md) | Identity administration and audit-log verification in a test tenant | Lab exercise; limitations documented |
 | [013 — Entra ID role and session revocation](tickets/013-entra-helpdesk-role-and-revoke-sessions.md) | Least privilege, session response, audit evidence, and cleanup | Lab exercise; limitations documented |
+| [Exchange Online — Bidirectional mail-flow validation](microsoft-365-lab/001-exchange-online-bidirectional-mail-flow-validation.md) | Controlled external send-and-reply test between a Microsoft 365 mailbox and Gmail | Both directions observed; screenshots reviewed, not published because they contain account identifiers |
 | [004 — Stopped Ubuntu web service](tickets/004-ubuntu-stopped-web-service.md) | Service state, systemd, logs, and functional verification | Reproduced in personal lab |
 | [007 — Web-service port conflict](tickets/007-ubuntu-web-service-port-conflict.md) | Listening ports, process identification, and service troubleshooting | Reproduced in personal lab |
 | [010 — Inode exhaustion](tickets/010-ubuntu-no-space-left-inode-exhaustion.md) | Distinguishing filesystem capacity from inode exhaustion | Reproduced in personal lab |
@@ -43,7 +45,9 @@ The central focus is practical Windows and endpoint troubleshooting, structured 
 - Windows Security Event ID 4625 collection and bounded event-log investigation.
 - Structured technical documentation: symptoms, diagnostic steps, evidence, cause, remediation, verification, and limitations.
 
-### Identity and access fundamentals
+### Microsoft 365 and identity fundamentals
+- Microsoft 365 test-user and license readiness checks, MFA checks, and Outlook on the web mailbox access in a personal lab.
+- Exchange Online external send-and-reply validation between the test mailbox and Gmail; scope and limitations are documented separately in [Microsoft 365 Support Lab](microsoft-365-lab/README.md).
 - Microsoft Entra ID password-reset and role-management exercises, with audit-log review in a test tenant.
 - Helpdesk identity-verification principles, least-privilege awareness, and session-response exercises.
 
@@ -92,6 +96,7 @@ A simulated case is not presented as a real incident. Lab exercises are labelled
 - [tickets/](tickets/) — technical support incidents and troubleshooting exercises.
 - [linux-operations/](linux-operations/) — Linux operations index, case template, and read-only helper script.
 - [support-operations/](support-operations/) — ITSM process templates, PowerShell helper and tests, and Windows triage evidence.
+- [microsoft-365-lab/](microsoft-365-lab/) — standalone Microsoft 365 support exercises and Exchange Online validation.
 - [security-lab/](security-lab/) — defensive security, social engineering, identity security, and human factors.
 - [research/](research/) — dated employer and skills research for the Polish market.
 
