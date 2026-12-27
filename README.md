@@ -8,7 +8,7 @@ The central focus is practical Windows and endpoint troubleshooting, structured 
 
 | Area | What you can review |
 |---|---|
-| [Helpdesk Operations Toolkit](support-operations/README.md) | ITSM templates, priority/escalation guidance, Windows endpoint triage, and Pester test coverage |
+| [IT Support Operations Toolkit](support-operations/README.md) | ITSM templates, priority/escalation guidance, Windows endpoint triage, and Pester test coverage |
 | [Windows Operations](support-operations/windows/) | Four documented Windows investigations covering endpoint health, network-driver events, unexpected shutdowns, and failed sign-ins |
 | [IT Support tickets](tickets/) | 13 documented Windows, Linux, WSL, networking, and Entra ID lab cases |
 | [Security Analysis & Human Factors](security-lab/README.md) | Phishing, social engineering, identity triage, incident response, and user communication |
