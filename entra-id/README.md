@@ -2,7 +2,7 @@
 
 A practical, evidence-led lab for **Junior IT Support / IT Support L1 / Service Desk L1** roles.
 
-This area focuses on identity, authentication and access control in Microsoft Entra ID. It complements, but is separate from, the [Microsoft 365 Support Lab](../microsoft-365-lab/README.md), which documents user-facing workloads such as Outlook and Exchange Online.
+This area focuses on identity, authentication and access control in Microsoft Entra ID. It complements, but is separate from the [Microsoft 365 Support Lab](../microsoft-365-lab/README.md), which documents user-facing workloads such as Outlook and Exchange Online.
 
 ## Scope
 
@@ -21,6 +21,14 @@ This area focuses on identity, authentication and access control in Microsoft En
 | Microsoft 365 workloads | User productivity services | Exchange Online, Outlook, Teams, SharePoint, OneDrive, service health and licensing |
 
 The services integrate with one another. For example, an Outlook on the web sign-in can be investigated in Entra ID sign-in logs, while the target resource can be Exchange Online. Identity authentication does not by itself prove that every workload permission is correctly configured.
+
+## Practical validation reports
+
+- [001 — Identity, authentication and access validation](001-identity-authentication-and-access-validation.md)
+  - Test-user state, Business Premium license and service-plan inspection.
+  - Authenticator registration and interpretation of successful, failed and interrupted sign-in events.
+  - Application versus resource, Conditional Access event scope, and security-group metadata.
+  - Explicit boundaries around untested effective permissions and tenant-wide policy enforcement.
 
 ## Existing practical cases
 
